@@ -42,6 +42,66 @@
       "image_alt": "집 안 공간에 놓인 헤트라스 대용량 디퓨저",
       "url": "https://link.coupang.com/a/jDgbFjcm1A",
       "tag": "집 안 향"
+    },
+    {
+      "id": "kitchenart-pan-28cm",
+      "num": 4,
+      "name": "키친아트 뉴 티타늄 코팅 프라이팬 28cm",
+      "price": 12800,
+      "currency": "KRW",
+      "price_date": "2026-12-21",
+      "image": "assets/kitchenart_pan_lifestyle.jpg",
+      "image_alt": "가스레인지 위에 놓인 키친아트 뉴 티타늄 코팅 프라이팬",
+      "url": "https://link.coupang.com/a/jFf0NrqtVI",
+      "tag": "프라이팬"
+    },
+    {
+      "id": "monalisa-kitchen-towel-250",
+      "num": 5,
+      "name": "모나리자 다용도 키친타올 250매 (12롤)",
+      "price": 13500,
+      "currency": "KRW",
+      "price_date": "2026-12-20",
+      "image": "assets/monalisa_kitchen_towel_lifestyle.jpg",
+      "image_alt": "주방 조리대 위에 놓인 모나리자 다용도 키친타올 12롤",
+      "url": "https://link.coupang.com/a/jFf3jwVqF2",
+      "tag": "키친타올"
+    },
+    {
+      "id": "comet-spray-mop",
+      "num": 6,
+      "name": "코멧 스프레이 밀대걸레 + 극세사 패드 5개 + 다용도 클리너 1개",
+      "price": 9810,
+      "currency": "KRW",
+      "price_date": "2026-12-20",
+      "image": "assets/comet_spray_mop_lifestyle.jpg",
+      "image_alt": "거실 소파 옆에 기대어 둔 코멧 스프레이 밀대걸레",
+      "url": "https://link.coupang.com/a/jFf5jEyim4",
+      "tag": "청소"
+    },
+    {
+      "id": "comet-laundry-sheet-200",
+      "num": 7,
+      "name": "코멧 홈 이염방지 세탁시트 200매",
+      "price": 8990,
+      "currency": "KRW",
+      "price_date": "2026-12-20",
+      "image": "assets/comet_laundry_sheet_lifestyle.jpg",
+      "image_alt": "세탁기 위에 놓인 코멧 홈 이염방지 세탁시트",
+      "url": "https://link.coupang.com/a/jFf7AfFEUm",
+      "tag": "세탁"
+    },
+    {
+      "id": "spongelite-blossom-sponge",
+      "num": 8,
+      "name": "스펀라이트 꽃모양 스크럽 양면 주방 수세미",
+      "price": 6900,
+      "currency": "KRW",
+      "price_date": "2026-12-21",
+      "image": "assets/spongelite_sponge_lifestyle.jpg",
+      "image_alt": "주방 싱크대 옆에 놓인 스펀라이트 꽃모양 스크럽 수세미",
+      "url": "https://link.coupang.com/a/jFgboKmZW0",
+      "tag": "수세미"
     }
   ]
 }
