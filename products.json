@@ -1,0 +1,44 @@
+{
+  "site": {
+    "handle": "@lucifer20000101",
+    "title": "살림·주방 꿀템 모음",
+    "disclosure": "이 페이지는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.",
+    "price_notice": "표시된 가격은 기재한 기준일의 판매가이며, 쿠팡의 가격 변동·할인·배송비에 따라 달라질 수 있습니다. 실제 결제 전 쿠팡에서 최종 가격을 확인해 주세요.",
+    "updated": "2026-12-21"
+  },
+  "products": [
+    {
+      "id": "brita-filter-3p",
+      "name": "브리타 정수기 필터 막스트라 프로 퓨어 퍼포먼스 3p",
+      "price": 21570,
+      "currency": "KRW",
+      "price_date": "2026-12-20",
+      "image": "assets/brita_filter_lifestyle.jpg",
+      "image_alt": "주방 싱크대에 놓인 브리타 정수기 필터",
+      "url": "https://link.coupang.com/a/jDf37qRDem",
+      "tag": "정수 필터"
+    },
+    {
+      "id": "philips-egg-cooker",
+      "name": "필립스 3000시리즈 에그 쿠커",
+      "price": 24210,
+      "currency": "KRW",
+      "price_date": "2026-12-20",
+      "image": "assets/philips_egg_cooker_lifestyle.jpg",
+      "image_alt": "주방 조리대 위의 필립스 에그 쿠커",
+      "url": "https://link.coupang.com/a/jDf8vxANCC",
+      "tag": "주방 가전"
+    },
+    {
+      "id": "hetras-diffuser",
+      "name": "헤트라스 대용량 디퓨저",
+      "price": 17640,
+      "currency": "KRW",
+      "price_date": "2026-12-20",
+      "image": "assets/hetras_diffuser_lifestyle.jpg",
+      "image_alt": "집 안 공간에 놓인 헤트라스 대용량 디퓨저",
+      "url": "https://link.coupang.com/a/jDgbFjcm1A",
+      "tag": "집 안 향"
+    }
+  ]
+}

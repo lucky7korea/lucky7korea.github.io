@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>@lucifer20000101 살림·주방 꿀템 모음</title>
+<meta name="description" content="@lucifer20000101이 하나씩 골라 담은 살림·주방 꿀템 모음. 쿠팡에서 바로 확인해 보세요.">
+<meta name="theme-color" content="#FFF8F2">
+<style>
+  :root {
+    --bg: #fff8f2;
+    --bg-soft: #ffefe4;
+    --card: #ffffff;
+    --ink: #2b2420;
+    --muted: #8a7f78;
+    --accent: #ff6a4d;
+    --accent-deep: #e9502f;
+    --accent-soft: #ffe4da;
+    --line: #f2e4d9;
+    --radius: 20px;
+    --shadow: 0 10px 28px rgba(190, 120, 80, .12);
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background:
+      radial-gradient(900px 380px at 85% -80px, #ffe7d6 0%, rgba(255, 231, 214, 0) 70%),
+      radial-gradient(700px 320px at -10% 10%, #fff0e0 0%, rgba(255, 240, 224, 0) 70%),
+      var(--bg);
+    color: var(--ink);
+    font-family: "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", Pretendard, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    line-height: 1.5;
+    word-break: keep-all;
+  }
+  .wrap {
+    max-width: 980px;
+    margin: 0 auto;
+    padding: 28px 18px 44px;
+  }
+  header.hero {
+    text-align: center;
+    padding: 8px 4px 20px;
+  }
+  .handle {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--accent-soft);
+    color: var(--accent-deep);
+    font-weight: 700;
+    font-size: 0.85rem;
+    letter-spacing: 0.01em;
+    padding: 6px 14px;
+    border-radius: 999px;
+    border: 1px solid #ffd2c2;
+  }
+  h1 {
+    margin: 14px 0 8px;
+    font-size: clamp(1.65rem, 5vw, 2.35rem);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1.25;
+  }
+  h1 .hl {
+    background: linear-gradient(transparent 62%, #ffd9c7 62%);
+    padding: 0 2px;
+  }
+  .subtitle {
+    margin: 0 auto;
+    max-width: 34em;
+    color: var(--muted);
+    font-size: 0.95rem;
+  }
+  .disclosure {
+    margin: 18px 0 22px;
+    padding: 12px 14px;
+    border-radius: 14px;
+    background: #fffdfb;
+    border: 1px dashed #f0c9b5;
+    color: #7d6a5f;
+    font-size: 0.82rem;
+    line-height: 1.55;
+  }
+  .disclosure strong { color: #a65837; }
+  .section-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    margin: 6px 2px 14px;
+  }
+  .section-head h2 {
+    margin: 0;
+    font-size: 1.05rem;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+  }
+  .section-head span {
+    color: var(--muted);
+    font-size: 0.78rem;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+  @media (min-width: 660px) {
+    .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (min-width: 940px) {
+    .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+  .card {
+    background: var(--card);
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--line);
+    display: flex;
+    flex-direction: column;
+  }
+  .thumb {
+    position: relative;
+    aspect-ratio: 4 / 5;
+    background: var(--bg-soft);
+    overflow: hidden;
+  }
+  .thumb img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform .45s ease;
+  }
+  .card:hover .thumb img { transform: scale(1.03); }
+  .tag {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    background: rgba(255, 255, 255, .92);
+    color: #8b5438;
+    font-size: 0.72rem;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 999px;
+    box-shadow: 0 4px 10px rgba(120, 70, 40, .10);
+  }
+  .body {
+    padding: 16px 16px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    flex: 1;
+  }
+  .name {
+    margin: 0;
+    font-size: 1.02rem;
+    font-weight: 700;
+    line-height: 1.4;
+    letter-spacing: -0.01em;
+  }
+  .price-row {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 6px 8px;
+    margin-top: auto;
+  }
+  .price {
+    font-size: 1.32rem;
+    font-weight: 800;
+    color: var(--accent-deep);
+    letter-spacing: -0.01em;
+  }
+  .price-date {
+    font-size: 0.74rem;
+    color: var(--muted);
+  }
+  .cta {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    width: 100%;
+    padding: 13px 16px;
+    border-radius: 14px;
+    background: linear-gradient(135deg, #ff7c5c 0%, #ff5a3a 100%);
+    color: #fff;
+    text-decoration: none;
+    font-weight: 800;
+    font-size: 0.98rem;
+    letter-spacing: 0.01em;
+    box-shadow: 0 8px 18px rgba(255, 90, 58, .28);
+    transition: transform .15s ease, box-shadow .15s ease;
+  }
+  .cta:hover { transform: translateY(-1px); box-shadow: 0 10px 22px rgba(255, 90, 58, .34); }
+  .cta:active { transform: translateY(0); }
+  .cta .arrow { font-size: 0.9em; }
+  footer {
+    margin-top: 30px;
+    padding-top: 18px;
+    border-top: 1px solid var(--line);
+    color: var(--muted);
+    font-size: 0.78rem;
+    line-height: 1.65;
+  }
+  footer p { margin: 0 0 6px; }
+  footer .foot-handle { font-weight: 700; color: #a65837; }
+  .empty, .error {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 36px 16px;
+    color: var(--muted);
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <div class="handle">@lucifer20000101</div>
+    <h1>살림·주방 <span class="hl">꿀템 모음</span></h1>
+    <p class="subtitle">하루하루 살림에 보탬이 되는 주방·생활 아이템만 골라 담았어요. 사진을 누르지 않아도, 아래 버튼으로 쿠팡에서 바로 확인할 수 있어요.</p>
+  </header>
+
+  <div class="disclosure" id="disclosure">
+    <strong>알려드려요.</strong> 이 페이지는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.
+  </div>
+
+  <div class="section-head">
+    <h2>오늘의 꿀템</h2>
+    <span id="updated"></span>
+  </div>
+
+  <main class="grid" id="product-grid" aria-live="polite"></main>
+
+  <footer>
+    <p><span class="foot-handle">@lucifer20000101</span> 살림·주방 꿀템 모음</p>
+    <p>이 페이지는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+    <p id="price-notice">표시된 가격은 기재한 기준일의 판매가이며, 쿠팡의 가격 변동·할인·배송비에 따라 달라질 수 있습니다. 실제 결제 전 쿠팡에서 최종 가격을 확인해 주세요.</p>
+  </footer>
+</div>
+
+<script>
+/* 1) 아래 EMBEDDED 는 products.json 과 같은 내용의 인라인 사본입니다.
+      (fetch 가 막힌 환경에서도 바로 보이도록 두었습니다. 새 상품은 products.json 에 추가하면
+       페이지가 자동으로 그 내용을 불러와 다시 그립니다.) */
+const EMBEDDED = {
+  site: {
+    handle: "@lucifer20000101",
+    title: "살림·주방 꿀템 모음",
+    disclosure: "이 페이지는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.",
+    price_notice: "표시된 가격은 기재한 기준일의 판매가이며, 쿠팡의 가격 변동·할인·배송비에 따라 달라질 수 있습니다. 실제 결제 전 쿠팡에서 최종 가격을 확인해 주세요.",
+    updated: "2026-12-21"
+  },
+  products: [
+    {
+      id: "brita-filter-3p",
+      name: "브리타 정수기 필터 막스트라 프로 퓨어 퍼포먼스 3p",
+      price: 21570,
+      currency: "KRW",
+      price_date: "2026-12-20",
+      image: "assets/brita_filter_lifestyle.jpg",
+      image_alt: "주방 싱크대에 놓인 브리타 정수기 필터",
+      url: "https://link.coupang.com/a/jDf37qRDem",
+      tag: "정수 필터"
+    },
+    {
+      id: "philips-egg-cooker",
+      name: "필립스 3000시리즈 에그 쿠커",
+      price: 24210,
+      currency: "KRW",
+      price_date: "2026-12-20",
+      image: "assets/philips_egg_cooker_lifestyle.jpg",
+      image_alt: "주방 조리대 위의 필립스 에그 쿠커",
+      url: "https://link.coupang.com/a/jDf8vxANCC",
+      tag: "주방 가전"
+    },
+    {
+      id: "hetras-diffuser",
+      name: "헤트라스 대용량 디퓨저",
+      price: 17640,
+      currency: "KRW",
+      price_date: "2026-12-20",
+      image: "assets/hetras_diffuser_lifestyle.jpg",
+      image_alt: "집 안 공간에 놓인 헤트라스 대용량 디퓨저",
+      url: "https://link.coupang.com/a/jDgbFjcm1A",
+      tag: "집 안 향"
+    }
+  ]
+};
+
+const wonFmt = new Intl.NumberFormat("ko-KR");
+
+function esc(s) {
+  return String(s).replace(/[&<>"']/g, function (c) {
+    return ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c];
+  });
+}
+
+function formatDate(d) {
+  if (!d) return "";
+  const parts = String(d).split("-");
+  if (parts.length !== 3) return d;
+  return parts[0] + "." + Number(parts[1]) + "." + Number(parts[2]);
+}
+
+function render(data) {
+  const products = (data && data.products) || [];
+  const site = (data && data.site) || {};
+  const grid = document.getElementById("product-grid");
+
+  if (site.disclosure) {
+    document.getElementById("disclosure").innerHTML =
+      "<strong>알려드려요.</strong> " + esc(site.disclosure);
+  }
+  if (site.price_notice) {
+    document.getElementById("price-notice").textContent = site.price_notice;
+  }
+  if (site.updated) {
+    document.getElementById("updated").textContent = formatDate(site.updated) + " 업데이트";
+  }
+
+  if (!products.length) {
+    grid.innerHTML = '<div class="empty">곧 새 꿀템을 준비하고 있어요. 조금만 기다려 주세요!</div>';
+    return;
+  }
+
+  grid.innerHTML = products.map(function (p) {
+    const price = wonFmt.format(Number(p.price) || 0) + "원";
+    const date = formatDate(p.price_date);
+    return (
+      '<article class="card">' +
+        '<div class="thumb">' +
+          (p.tag ? '<span class="tag">' + esc(p.tag) + '</span>' : "") +
+          '<img src="' + esc(p.image) + '" alt="' + esc(p.image_alt || p.name) + '" loading="lazy" decoding="async">' +
+        '</div>' +
+        '<div class="body">' +
+          '<h3 class="name">' + esc(p.name) + '</h3>' +
+          '<div class="price-row">' +
+            '<div class="price">' + esc(price) + '</div>' +
+            (date ? '<div class="price-date">' + esc(date) + ' 기준 · 가격 변동 가능</div>' : "") +
+          '</div>' +
+          '<a class="cta" href="' + esc(p.url) + '" target="_blank" rel="noopener">' +
+            '쿠팡에서 보기 <span class="arrow">↗</span>' +
+          '</a>' +
+        '</div>' +
+      '</article>'
+    );
+  }).join("");
+}
+
+/* 2) 먼저 인라인 사본으로 즉시 그리고, products.json 이 있으면 그 내용으로 최신화합니다. */
+render(EMBEDDED);
+fetch("products.json", { cache: "no-store" })
+  .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+  .then(function (data) { if (data && data.products) render(data); })
+  .catch(function () { /* 파일 직접 열기 등 fetch 불가 시 인라인 사본 유지 */ });
+</script>
+</body>
+</html>
