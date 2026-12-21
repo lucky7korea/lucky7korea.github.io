@@ -9,6 +9,7 @@
   "products": [
     {
       "id": "brita-filter-3p",
+      "num": 1,
       "name": "브리타 정수기 필터 막스트라 프로 퓨어 퍼포먼스 3p",
       "price": 21570,
       "currency": "KRW",
@@ -20,6 +21,7 @@
     },
     {
       "id": "philips-egg-cooker",
+      "num": 2,
       "name": "필립스 3000시리즈 에그 쿠커",
       "price": 24210,
       "currency": "KRW",
@@ -31,6 +33,7 @@
     },
     {
       "id": "hetras-diffuser",
+      "num": 3,
       "name": "헤트라스 대용량 디퓨저",
       "price": 17640,
       "currency": "KRW",

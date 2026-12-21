@@ -146,6 +146,27 @@
     border-radius: 999px;
     box-shadow: 0 4px 10px rgba(120, 70, 40, .10);
   }
+  .num-badge {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    z-index: 2;
+    min-width: 46px;
+    height: 46px;
+    padding: 0 12px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 999px;
+    background: linear-gradient(135deg, #ff7c5c 0%, #ff5a3a 100%);
+    color: #fff;
+    font-size: 1rem;
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -0.01em;
+    border: 2px solid #fff;
+    box-shadow: 0 6px 14px rgba(255, 90, 58, .35);
+  }
   .body {
     padding: 16px 16px 18px;
     display: flex;
@@ -259,6 +280,7 @@ const EMBEDDED = {
   products: [
     {
       id: "brita-filter-3p",
+      num: 1,
       name: "브리타 정수기 필터 막스트라 프로 퓨어 퍼포먼스 3p",
       price: 21570,
       currency: "KRW",
@@ -270,6 +292,7 @@ const EMBEDDED = {
     },
     {
       id: "philips-egg-cooker",
+      num: 2,
       name: "필립스 3000시리즈 에그 쿠커",
       price: 24210,
       currency: "KRW",
@@ -281,6 +304,7 @@ const EMBEDDED = {
     },
     {
       id: "hetras-diffuser",
+      num: 3,
       name: "헤트라스 대용량 디퓨저",
       price: 17640,
       currency: "KRW",
@@ -329,13 +353,23 @@ function render(data) {
     return;
   }
 
-  grid.innerHTML = products.map(function (p) {
+  /* 번호(num)가 큰 최신 상품이 앞에 오도록 정렬하고, 번호가 없으면 뒤로 보냅니다. */
+  const ordered = products.slice().sort(function (a, b) {
+    const na = Number(a.num) || 0;
+    const nb = Number(b.num) || 0;
+    return nb - na;
+  });
+
+  grid.innerHTML = ordered.map(function (p) {
     const price = wonFmt.format(Number(p.price) || 0) + "원";
     const date = formatDate(p.price_date);
+    const hasNum = p.num !== undefined && p.num !== null && p.num !== "";
+    const numLabel = hasNum ? Number(p.num) + "번" : "";
     return (
-      '<article class="card">' +
+      '<article class="card" data-num="' + (hasNum ? esc(p.num) : "") + '">' +
         '<div class="thumb">' +
           (p.tag ? '<span class="tag">' + esc(p.tag) + '</span>' : "") +
+          (hasNum ? '<span class="num-badge" aria-label="상품 번호 ' + esc(numLabel) + '">' + esc(numLabel) + '</span>' : "") +
           '<img src="' + esc(p.image) + '" alt="' + esc(p.image_alt || p.name) + '" loading="lazy" decoding="async">' +
         '</div>' +
         '<div class="body">' +
