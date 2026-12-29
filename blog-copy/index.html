@@ -29,6 +29,25 @@
     font-size:.86rem;color:#6b5a50;line-height:1.7;}
   .howto b{color:#a65837;}
   .howto ol{margin:6px 0 0;padding-left:20px;}
+  .top3{margin:18px 0 6px;background:linear-gradient(180deg,#fff3e6 0%,#fffaf4 100%);
+    border:1px solid #ffd9b8;border-radius:20px;padding:16px 14px 14px;box-shadow:0 10px 26px rgba(220,120,70,.10);}
+  .top3-head{text-align:center;margin-bottom:12px;}
+  .top3-head .fire{display:inline-block;background:var(--accent);color:#fff;font-weight:800;font-size:.78rem;
+    padding:4px 12px;border-radius:999px;letter-spacing:.02em;}
+  .top3-head h2{margin:8px 0 4px;font-size:1.18rem;font-weight:800;letter-spacing:-.01em;}
+  .top3-head p{margin:0;color:#8a6a55;font-size:.82rem;line-height:1.55;}
+  .top3-grid{display:grid;grid-template-columns:1fr;gap:10px;}
+  @media(min-width:640px){.top3-grid{grid-template-columns:repeat(3,1fr);}}
+  .top3-card{display:flex;gap:10px;align-items:stretch;background:#fff;border:1px solid #ffdcc2;border-radius:16px;
+    padding:10px;text-decoration:none;color:var(--ink);box-shadow:0 4px 14px rgba(190,120,80,.08);}
+  .top3-card:active{transform:scale(.99);}
+  .top3-thumb{flex:none;width:78px;height:78px;border-radius:12px;background-size:cover;background-position:center;
+    background-color:#f3e8dd;}
+  .top3-body{display:flex;flex-direction:column;gap:2px;min-width:0;}
+  .top3-num{font-size:.7rem;font-weight:800;color:var(--accent-deep);letter-spacing:.03em;}
+  .top3-body strong{font-size:.92rem;font-weight:800;line-height:1.32;}
+  .top3-body em{font-style:normal;font-size:.76rem;color:#7c6a5e;line-height:1.45;}
+  .top3-go{margin-top:auto;font-size:.76rem;font-weight:800;color:var(--accent-deep);}
   .nav{display:grid;grid-template-columns:1fr;gap:8px;margin:14px 0 6px;}
   @media(min-width:620px){.nav{grid-template-columns:repeat(3,1fr);}}
   .nav a{display:block;background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 12px;
@@ -38,10 +57,13 @@
     padding:1px 6px;margin-right:6px;vertical-align:1px;}
   .post{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px 14px 18px;
     margin:18px 0 0;box-shadow:0 10px 28px rgba(190,120,80,.10);scroll-margin-top:10px;}
+  .post.new{border-color:#ffd9b8;}
   .post-head{display:flex;gap:10px;align-items:flex-start;margin-bottom:10px;}
   .post-head .num{flex:none;background:var(--accent);color:#fff;font-weight:800;font-size:.82rem;
     border-radius:10px;padding:4px 8px;margin-top:2px;}
   .post-head h2{margin:0;font-size:1.08rem;font-weight:800;line-height:1.35;letter-spacing:-.01em;}
+  .post-head .newbadge{display:inline-block;margin-left:6px;background:#fff1d6;color:#b45309;border:1px solid #f5d49a;
+    border-radius:999px;font-size:.68rem;font-weight:800;padding:1px 7px;vertical-align:2px;}
   .note{background:#fffdf9;border:1px solid #f3e3d6;border-radius:14px;padding:11px 13px;margin:10px 0 12px;
     font-size:.84rem;color:#5f5149;line-height:1.65;}
   .note h3{margin:9px 0 4px;font-size:.8rem;font-weight:800;color:#a65837;letter-spacing:.01em;}
@@ -66,8 +88,16 @@
   .article{border:1px solid #f2e4d9;border-radius:14px;padding:14px 13px 16px;background:#fff;
     user-select:text;-webkit-user-select:text;overflow-wrap:anywhere;word-break:keep-all;}
   .article table{max-width:100%;}
+  .photo-slot{margin:18px 0 20px;}
+  .photo-preview{background:#fbf7f2;border:1px solid #f0e3d6;border-radius:14px;padding:10px;text-align:center;}
+  .photo-img{display:block;max-width:100%;height:auto;border-radius:10px;margin:0 auto;}
+  .photo-btns{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:10px;}
+  .pbtn{display:inline-block;background:#fff;border:1px solid #e9d3c1;border-radius:10px;padding:8px 14px;
+    color:#7a4a2c;text-decoration:none;font-weight:700;font-size:.82rem;}
+  .pbtn:active{transform:scale(.985);}
+  .photo-cap{margin:8px 4px 0;font-size:.74rem;color:#9a8a7e;line-height:1.5;}
   footer{margin:22px 4px 0;color:#9a8d85;font-size:.78rem;line-height:1.7;text-align:center;}
-  @media print{.actions,.note,.howto,.nav,.status,footer{display:none;}}
+  @media print{.actions,.note,.howto,.top3,.nav,.status,footer,.photo-preview{display:none;}}
 </style>
 </head>
 <body>
@@ -83,17 +113,752 @@
     <ol>
       <li>아래에서 올릴 글을 고르고 <b>📋 본문 서식째 복사</b> 버튼을 눌러요.</li>
       <li>네이버 블로그 앱에서 제목을 넣고(<b>제목 복사</b> 버튼), 본문에 <b>길게 눌러 붙여넣기</b> 해요.</li>
-      <li><b>[사진 N 넣기]</b> 자리를 지우고 그 자리에 사진을 올리면 끝! (사진을 탭해서 지우면 그 자리에 바로 들어가요)</li>
+      <li><b>[사진 N 넣기]</b> 자리를 지우고, 미리보기 사진을 <b>길게 눌러 저장</b>(또는 ⬇ 사진 저장 버튼)한 뒤 그 자리에 올리면 끝!</li>
     </ol>
     <div style="margin-top:6px;">※ 폰 Chrome에서 자동 복사가 안 되면 <b>본문 전체 선택</b> 버튼을 누르고 화면의 복사 버튼을 눌러 보세요. PC Chrome에서 열어 복사하면 표가 더 깔끔하게 붙어요.</div>
+    <div style="margin-top:6px;">※ <b>07·08편</b>은 제휴 링크 자리만 표시해 두었어요. 발행 시 링크를 넣는다면 맨 위 대가성 문구 2줄을 그대로 두면 돼요.</div>
   </div>
 
+  <section class="top3" id="top3">
+    <div class="top3-head">
+      <span class="fire">🔥 정보성 TOP 3 · 바로 올리기</span>
+      <h2>지금 올릴 정보성 글 3편</h2>
+      <p>사진·표·Q&amp;A·최종 체크까지 다 들어 있어요. 카드를 누르면 그 글로 바로 이동해요.</p>
+    </div>
+    <div class="top3-grid">
+    <a class="top3-card" href="06.html">
+      <div class="top3-thumb" style="background-image:url('img/blog06_brita_hero.png')"></div>
+      <div class="top3-body">
+        <span class="top3-num">TOP 1 · 06편</span>
+        <strong>브리타 필터 교체 주기·버리는 법·재활용 총정리</strong>
+        <em>4주·150L 교체 주기, 스마트라이트 리셋, 그린 리프 멤버십 재활용까지</em>
+        <span class="top3-go">06.html 바로가기 →</span>
+      </div>
+    </a>
+    <a class="top3-card" href="07.html">
+      <div class="top3-thumb" style="background-image:url('img/blog07_washer_hero.png')"></div>
+      <div class="top3-body">
+        <span class="top3-num">TOP 2 · 07편</span>
+        <strong>겨울철 워셔액·부동액 차이, 보충 방법·결빙 예방법</strong>
+        <em>에탄올·메탄올 구분, 어는점 표, 부동액 농도 35~60%와 월동 체크</em>
+        <span class="top3-go">07.html 바로가기 →</span>
+      </div>
+    </a>
+    <a class="top3-card" href="08.html">
+      <div class="top3-thumb" style="background-image:url('img/blog08_coffee_hero.png')"></div>
+      <div class="top3-body">
+        <span class="top3-num">TOP 3 · 08편</span>
+        <strong>커피머신 석회 제거 주기·방법·주의사항</strong>
+        <em>제조사별 주기·세정제 기준 표와 디스케일링 6단계 체크리스트</em>
+        <span class="top3-go">08.html 바로가기 →</span>
+      </div>
+    </a>
+    </div>
+  </section>
+
   <nav class="nav">
+    <a href="#p06"><span>06</span>브리타 필터 교체 주기·버리는 법·재활용 총정리</a>
+    <a href="#p07"><span>07</span>겨울철 워셔액·부동액 차이, 보충 방법·결빙 예방법</a>
+    <a href="#p08"><span>08</span>커피머신 석회 제거 주기·방법·주의사항</a>
     <a href="#p01"><span>01</span>브리타 정수기 필터 막스트라 프로 퍼포먼스 3p</a>
     <a href="#p02"><span>02</span>필립스 3000시리즈 에그 쿠커 HD9137/90</a>
     <a href="#p03"><span>03</span>키친아트 뉴 티타늄 코팅 프라이팬 28cm</a>
   </nav>
 
+  <section class="post new" id="p06">
+    <div class="post-head">
+      <span class="num">06</span>
+      <h2>브리타 필터 교체 주기·버리는 법·재활용 총정리 <span class="newbadge">NEW · 정보성 TOP 3</span></h2>
+    </div>
+
+    <div class="note">
+      <h3>📷 사진 자리 (미리보기에서 길게 눌러 저장 → 그 자리에 올리기)</h3>
+      <ul>
+      <li><b>[사진 1 넣기]</b> ← <code>downloads/blog06_brita_hero.png</code> <i>(연출 이미지 — 캡션에 꼭 적기)</i></li>
+      <li><b>[사진 2 넣기]</b> ← <code>downloads/blog06_card_compare.png</code></li>
+      <li><b>[사진 3 넣기]</b> ← <code>downloads/blog06_card_recycle.png</code></li>
+      </ul>
+      <p style="margin:4px 0 0;">본문의 <b>[사진 N 넣기]</b> 자리를 지우고, 그 자리에 사진을 올려 주세요. 사진 미리보기와 저장 버튼은 <b>복사할 때 자동으로 빠져요</b>.</p>
+      <h3>🧾 대가성 문구 현황</h3>
+      <p style="margin:0;">본문 맨 첫 줄에 <b>쿠팡 파트너스 1줄</b>, 바로 다음 줄에 <b>네이버 쇼핑 커넥트 1줄</b>이 모두 <b>주황색·굵게·15px</b>로 들어 있어요. 본문 끝에는 <b>쿠팡 링크</b>와 <b>네이버 쇼핑 커넥트 링크</b>가 둘 다 들어 있어요. ✅</p><p style="margin:6px 0 0;">네이버 링크: <code>https://naver.me/5Z1Z2b75</code> 휴대폰에서 열었을 때 상품명·옵션이 브리타 막스트라 프로 3p가 맞는지 한 번 더 확인해 주세요(01편과 같은 링크예요).</p>
+      <h3>🏷 카테고리 · 제목</h3>
+      <p style="margin:0;">카테고리 추천: <b>살림·주방템 &gt; 정수·생활용품</b></p>
+      <p class="title2">2안 제목: 브리타 정수기 필터 교체 방법·스마트라이트 리셋·버리는 법까지 한 번에</p>
+    </div>
+
+    <div class="actions">
+      <button type="button" class="btn primary" onclick="copyRich('p06')">📋 본문 서식째 복사 (표·색·굵게 포함)</button>
+      <div class="row">
+        <button type="button" class="btn" onclick="copyTitle('p06')">제목 1안 복사</button>
+        <button type="button" class="btn" onclick="copyPlainTitle('p06', 2)">제목 2안 복사</button>
+      </div>
+      <button type="button" class="btn ghost" onclick="manualSelect('p06')">자동 복사가 안 될 때 → 본문 전체 선택</button>
+    </div>
+    <p class="status" id="status-p06" role="status" aria-live="polite"></p>
+
+    <p class="article-label">↓ 복사될 본문 (자동이 안 되면 여기를 길게 눌러 전체 선택 → 복사)</p>
+    <div class="article" id="article-p06" data-title1="브리타 필터 교체 주기 4주·150L, 표시등 빨간불일 때 하는 일 총정리" data-title2="브리타 정수기 필터 교체 방법·스마트라이트 리셋·버리는 법까지 한 번에">
+<p style="color:#ea580c;font-weight:700;font-size:15px;line-height:1.7;margin:0 0 6px;">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받고 있습니다.</p>
+<p style="color:#ea580c;font-weight:700;font-size:15px;line-height:1.7;margin:0 0 6px;">이 포스팅은 네이버 쇼핑 커넥트 활동의 일환으로, 판매 발생 시 수수료를 제공받습니다.</p>
+<p style="font-size:15px;color:#222222;line-height:1.8;margin:0 0 14px;">브리타 정수기를 쓰면서 "이 필터 언제 갈았더라?" 하고 깜빡한 적 한 번쯤 있으실 거예요.<br>뚜껑에 빨간불이 켜져도 "아직 괜찮겠지" 하고 미루기 쉽죠.<br>브리타 코리아 공식 FAQ 기준으로 교체 주기부터 리셋, 버리는 법, 재활용까지 한 번에 정리했어요.</p>
+<div style="background:#fff6ea;border:1px solid #ffdfc0;border-left:5px solid #ff6a4d;border-radius:12px;padding:14px 16px;margin:16px 0 20px;">
+<p style="font-size:16px;font-weight:700;color:#a8430f;line-height:1.5;margin:0 0 8px;">📌 핵심 3줄 요약</p>
+<ul style="margin:0;padding-left:18px;">
+<li style="font-size:15px;color:#222222;line-height:1.78;margin:0 0 5px;">기본 교체 주기는 <strong style="font-weight:700;color:#111111;">4주(28일) 또는 150L</strong> — 둘 중 먼저 오는 쪽이에요.</li>
+<li style="font-size:15px;color:#222222;line-height:1.78;margin:0 0 5px;">스마트라이트 <strong style="font-weight:700;color:#111111;">빨간불 = 교체 필요</strong>. 새 필터를 끼운 뒤 <strong style="font-weight:700;color:#111111;">표시 초기화</strong>까지 해야 다음 알림이 시작돼요.</li>
+<li style="font-size:15px;color:#222222;line-height:1.78;margin:0 0 5px;">다 쓴 필터는 <strong style="font-weight:700;color:#111111;">종량제 봉투</strong>가 원칙, 모으면 <strong style="font-weight:700;color:#111111;">그린 리프 멤버십(12개 이상 무료 수거)</strong>으로 재활용해요.</li>
+</ul>
+</div>
+<div class="photo-slot">
+<p style="margin:0 0 8px;padding:10px 12px;border:1px dashed #e67e00;background:#fff7ea;color:#b35c00;font-weight:700;font-size:15px;line-height:1.6;text-align:center;border-radius:8px;">[사진 1 넣기] 햇살 드는 주방에서 브리타 정수기로 물을 따르는 모습 (연출 이미지)</p>
+<div class="photo-preview no-copy">
+<img class="photo-img" src="img/blog06_brita_hero.png" alt="햇살 드는 주방에서 브리타 정수기로 물을 따르는 모습 (연출 이미지)" loading="lazy">
+<div class="photo-btns"><a class="pbtn" href="img/blog06_brita_hero.png" target="_blank" rel="noopener">🔍 크게 보기</a><a class="pbtn" href="img/blog06_brita_hero.png" download="blog06_brita_hero.png">⬇ 사진 저장</a></div>
+<p class="photo-cap">사진을 길게 눌러 저장하거나 버튼으로 저장한 뒤, 블로그의 [사진 1 넣기] 자리에 올려 주세요. (복사할 때 이 미리보기는 빠져요)</p>
+</div>
+</div>
+<h2 style="font-size:19px;font-weight:700;color:#111111;margin-top:28px;margin-bottom:10px;line-height:1.45;">01 · 브리타 필터, 언제 갈아야 할까요?</h2>
+<p style="font-size:15px;color:#222222;line-height:1.8;margin:0 0 14px;">브리타 코리아 공식 FAQ는 막스트라 프로 필터 1개의 정수 용량을 <strong style="font-weight:700;color:#111111;">150L</strong>로 안내해요.<br>4인 가구가 하루 평균 <strong style="font-weight:700;color:#111111;">5.35L</strong>를 마신다고 가정하면 <strong style="font-weight:700;color:#111111;">약 4주(28일)</strong>마다 교체하는 게 기준이에요.</p>
+<p style="font-size:15px;color:#222222;line-height:1.8;margin:0 0 14px;">물을 적게 마시는 집은 <strong style="font-weight:700;color:#111111;">1~2개월</strong>까지 쓸 수 있지만, 최적의 성능을 위해 <strong style="font-weight:700;color:#111111;">2개월 이상 사용은 권장하지 않아요</strong>.<br>즉, 기간(28일)과 정수량(150L) 중 하나만 기준에 닿아도 교체 시기예요.</p>
+<p style="font-size:15px;color:#222222;line-height:1.8;margin:0 0 14px;">표시등은 이렇게 읽으면 돼요.</p>
+<table style="border-collapse:collapse;width:100%;border:1px solid #dddddd;margin:14px 0 20px;font-size:14px;color:#222222;">
+<thead>
+<tr>
+<th style="border:1px solid #dddddd;background:#f5f5f5;padding:8px 6px;font-size:14px;font-weight:700;color:#111111;line-height:1.5;text-align:left;vertical-align:top;">표시·신호</th>
+<th style="border:1px solid #dddddd;background:#f5f5f5;padding:8px 6px;font-size:14px;font-weight:700;color:#111111;line-height:1.5;text-align:left;vertical-align:top;">뜻</th>
+<th style="border:1px solid #dddddd;background:#f5f5f5;padding:8px 6px;font-size:14px;font-weight:700;color:#111111;line-height:1.5;text-align:left;vertical-align:top;">지금 할 일</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="border:1px solid #dddddd;padding:8px 6px;font-size:14px;color:#222222;line-height:1.55;text-align:left;vertical-align:top;">스마트라이트 녹색</td>
+<td style="border:1px solid #dddddd;padding:8px 6px;font-size:14px;color:#222222;line-height:1.55;text-align:left;vertical-align:top;">필터가 정상 작동 중</td>
+<td style="border:1px solid #dddddd;padding:8px 6px;font-size:14px;color:#222222;line-height:1.55;text-align:left;vertical-align:top;">그대로 사용</td>
+</tr>
+<tr>
+<td style="border:1px solid #dddddd;padding:8px 6px;font-size:14px;color:#222222;line-height:1.55;text-align:left;vertical-align:top;">스마트라이트 노란색</td>
+<td style="border:1px solid #dddddd;padding:8px 6px;font-size:14px;color:#222222;line-height:1.55;text-align:left;vertical-align:top;">교체 시기가 다가옴</td>
+<td style="border:1px solid #dddddd;padding:8px 6px;font-size:14px;color:#222222;line-height:1.55;text-align:left;vertical-align:top;">새 필터 미리 준비</td>
+</tr>
+<tr>
+<td style="border:1px solid #dddddd;padding:8px 6px;font-size:14px;color:#222222;line-height:1.55;text-align:left;vertical-align:top;">스마트라이트 빨간색</td>
+<td style="border:1px solid #dddddd;padding:8px 6px;font-size:14px;color:#222222;line-height:1.55;text-align:left;vertical-align:top;">4주 경과 또는 150L 사용</td>
+<td style="border:1px solid #dddddd;padding:8px 6px;font-size:14px;color:#222222;line-height:1.55;text-align:left;vertical-align:top;">바로 교체 + 표시 초기화</td>
+</tr>
+<tr>
+<td style="border:1px solid #dddddd;padding:8px 6px;font-size:14px;color:#222222;line-height:1.55;text-align:left;vertical-align:top;">뚜껑 메모 막대 0개</td>
+<td style="border:1px solid #dddddd;padding:8px 6px;font-size:14px;color:#222222;line-height:1.55;text-align:left;vertical-align:top;">4주 경과</td>
+<td style="border:1px solid #dddddd;padding:8px 6px;font-size:14px;color:#222222;line-height:1.55;text-align:left;vertical-align:top;">교체 + START 다시 누르기</td>
+</tr>
+<tr>
+<td style="border:1px solid #dddddd;padding:8px 6px;font-size:14px;color:#222222;line-height:1.55;text-align:left;vertical-align:top;">물맛·냄새 이상, 정수 속도가 느려짐</td>
+<td style="border:1px solid #dddddd;padding:8px 6px;font-size:14px;color:#222222;line-height:1.55;text-align:left;vertical-align:top;">교체 시기가 지났을 가능성</td>
+<td style="border:1px solid #dddddd;padding:8px 6px;font-size:14px;color:#222222;line-height:1.55;text-align:left;vertical-align:top;">주기와 상관없이 교체</td>
+</tr>
+</tbody>
+</table>
+<div style="background:#edf8f5;border:1px solid #c5e8e0;border-left:5px solid #0f9d8c;border-radius:12px;padding:14px 16px;margin:16px 0 20px;">
+<p style="font-size:16px;font-weight:700;color:#0b6a5f;line-height:1.5;margin:0 0 8px;">💡 알아두면 좋은 꿀팁</p>
+<ul style="margin:0;padding-left:18px;">
+<li style="font-size:15px;color:#222222;line-height:1.78;margin:0 0 5px;">스마트라이트는 <strong style="font-weight:700;color:#111111;">시간</strong>과 <strong style="font-weight:700;color:#111111;">정수한 물의 양(기울기)</strong>을 같이 계산해요. 물을 많이 마시는 집은 4주보다 일찍 빨간불이 뜰 수 있어요.</li>
+<li style="font-size:15px;color:#222222;line-height:1.78;margin:0 0 5px;">전원이 꺼져 있으면 시간이 계산되지 않아요. 장기간 집을 비웠다면 돌아온 뒤 새 필터로 바꾸는 게 안전해요.</li>
+<li style="font-size:15px;color:#222222;line-height:1.78;margin:0 0 5px;">정수한 물은 보관 방법과 상관없이 <strong style="font-weight:700;color:#111111;">24시간 이내</strong> 음용하고, 햇빛을 피해 냉장 보관하는 게 좋아요.</li>
+</ul>
+</div>
+<h2 style="font-size:19px;font-weight:700;color:#111111;margin-top:28px;margin-bottom:10px;line-height:1.45;">02 · 필터 종류, 우리 집엔 무엇을 살까요?</h2>
+<p style="font-size:15px;color:#222222;line-height:1.8;margin:0 0 14px;">시중에 주로 보이는 막스트라 프로 필터는 <strong style="font-weight:700;color:#111111;">퓨어 퍼포먼스</strong>와 <strong style="font-weight:700;color:#111111;">라임스케일 엑스퍼트</strong> 두 가지예요.<br>둘 다 모든 브리타 정수기와 호환되고, 1개당 최대 <strong style="font-weight:700;color:#111111;">150L</strong> 정수할 수 있어요.</p>
+<table style="border-collapse:collapse;width:100%;border:1px solid #dddddd;margin:14px 0 20px;font-size:14px;color:#222222;">
+<thead>
+<tr>
+<th style="border:1px solid #dddddd;background:#f5f5f5;padding:8px 6px;font-size:14px;font-weight:700;color:#111111;line-height:1.5;text-align:left;vertical-align:top;">필터</th>
+<th style="border:1px solid #dddddd;background:#f5f5f5;padding:8px 6px;font-size:14px;font-weight:700;color:#111111;line-height:1.5;text-align:left;vertical-align:top;">특징</th>
+<th style="border:1px solid #dddddd;background:#f5f5f5;padding:8px 6px;font-size:14px;font-weight:700;color:#111111;line-height:1.5;text-align:left;vertical-align:top;">교체 기준</th>
+<th style="border:1px solid #dddddd;background:#f5f5f5;padding:8px 6px;font-size:14px;font-weight:700;color:#111111;line-height:1.5;text-align:left;vertical-align:top;">이런 집에</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="border:1px solid #dddddd;padding:8px 6px;font-size:14px;color:#222222;line-height:1.55;text-align:left;vertical-align:top;">막스트라 프로 퓨어 퍼포먼스</td>
+<td style="border:1px solid #dddddd;padding:8px 6px;font-size:14px;color:#222222;line-height:1.55;text-align:left;vertical-align:top;">4단계 필터(울트라 메쉬→이온교환수지→입상활성탄→초미세 메쉬). 잔류염소·냄새·중금속 감소, 기존 막스트라 플러스 대비 4배 강력(제조사 표기)</td>
+<td style="border:1px solid #dddddd;padding:8px 6px;font-size:14px;color:#222222;line-height:1.55;text-align:left;vertical-align:top;">150L · 약 4주</td>
+<td style="border:1px solid #dddddd;padding:8px 6px;font-size:14px;color:#222222;line-height:1.55;text-align:left;vertical-align:top;">일반 수돗물을 쓰는 대부분의 가정</td>
+</tr>
+<tr>
+<td style="border:1px solid #dddddd;padding:8px 6px;font-size:14px;color:#222222;line-height:1.55;text-align:left;vertical-align:top;">막스트라 프로 라임스케일 엑스퍼트</td>
+<td style="border:1px solid #dddddd;padding:8px 6px;font-size:14px;color:#222222;line-height:1.55;text-align:left;vertical-align:top;">석회질 집중 제거용. 퓨어 퍼포먼스 대비 석회질 제거 효과 약 50% 높음(제조사 표기)</td>
+<td style="border:1px solid #dddddd;padding:8px 6px;font-size:14px;color:#222222;line-height:1.55;text-align:left;vertical-align:top;">150L · 약 4주</td>
+<td style="border:1px solid #dddddd;padding:8px 6px;font-size:14px;color:#222222;line-height:1.55;text-align:left;vertical-align:top;">석회·물때가 많은 지역, 커피·차 맛과 주방기기 보호</td>
+</tr>
+<tr>
+<td style="border:1px solid #dddddd;padding:8px 6px;font-size:14px;color:#222222;line-height:1.55;text-align:left;vertical-align:top;">막스트라 플러스(구형)</td>
+<td style="border:1px solid #dddddd;padding:8px 6px;font-size:14px;color:#222222;line-height:1.55;text-align:left;vertical-align:top;">2024년 3월부터 독일 생산 중단 안내 — 이후 막스트라 프로로 전환</td>
+<td style="border:1px solid #dddddd;padding:8px 6px;font-size:14px;color:#222222;line-height:1.55;text-align:left;vertical-align:top;">재고 한정</td>
+<td style="border:1px solid #dddddd;padding:8px 6px;font-size:14px;color:#222222;line-height:1.55;text-align:left;vertical-align:top;">새 구매는 막스트라 프로로</td>
+</tr>
+</tbody>
+</table>
+<p style="font-size:15px;color:#222222;line-height:1.8;margin:0 0 14px;">공통으로 <strong style="font-weight:700;color:#111111;">BPA Free</strong>, 필터 플라스틱 50%에 ISCC 인증 바이오 베이스 소재를 쓴다고 안내돼 있어요.<br>라벨에 "4배" 같은 숫자는 제조사 표기 기준이라는 점만 기억해 두세요.</p>
+<div class="photo-slot">
+<p style="margin:0 0 8px;padding:10px 12px;border:1px dashed #e67e00;background:#fff7ea;color:#b35c00;font-weight:700;font-size:15px;line-height:1.6;text-align:center;border-radius:8px;">[사진 2 넣기] 브리타 필터 종류와 교체 신호 비교 카드</p>
+<div class="photo-preview no-copy">
+<img class="photo-img" src="img/blog06_card_compare.png" alt="브리타 필터 종류와 교체 신호 비교 카드" loading="lazy">
+<div class="photo-btns"><a class="pbtn" href="img/blog06_card_compare.png" target="_blank" rel="noopener">🔍 크게 보기</a><a class="pbtn" href="img/blog06_card_compare.png" download="blog06_card_compare.png">⬇ 사진 저장</a></div>
+<p class="photo-cap">사진을 길게 눌러 저장하거나 버튼으로 저장한 뒤, 블로그의 [사진 2 넣기] 자리에 올려 주세요. (복사할 때 이 미리보기는 빠져요)</p>
+</div>
+</div>
+<h2 style="font-size:19px;font-weight:700;color:#111111;margin-top:28px;margin-bottom:10px;line-height:1.45;">03 · 새 필터 끼우는 법과 표시등 초기화</h2>
+<p style="font-size:15px;color:#222222;line-height:1.8;margin:0 0 14px;">순서는 어렵지 않아요. 다만 <strong style="font-weight:700;color:#111111;">찬물</strong>로 준비하고, 표시 초기화까지 챙겨야 해요.</p>
+<ol style="margin:6px 0 14px;padding-left:22px;"><li style="font-size:15px;color:#222222;line-height:1.78;margin:0 0 5px;">새 필터의 비닐 포장을 벗겨요.</li><li style="font-size:15px;color:#222222;line-height:1.78;margin:0 0 5px;">깨끗하게 씻은 물통에 <strong style="font-weight:700;color:#111111;">찬물</strong>을 채우고, 필터를 담가 기포가 나오지 않을 때까지 부드럽게 흔들어요.</li><li style="font-size:15px;color:#222222;line-height:1.78;margin:0 0 5px;">필터를 꺼내고 사용한 물은 버려요.</li><li style="font-size:15px;color:#222222;line-height:1.78;margin:0 0 5px;">깔때기에 필터를 단단히 끼우고 물통에 조립해요.</li><li style="font-size:15px;color:#222222;line-height:1.78;margin:0 0 5px;">수돗물을 넣어 <strong style="font-weight:700;color:#111111;">2회 정수한 물은 버리고</strong> 세 번째 정수한 물부터 음용해요.</li><li style="font-size:15px;color:#222222;line-height:1.78;margin:0 0 5px;">표시 초기화: 스마트라이트는 LED가 <strong style="font-weight:700;color:#111111;">녹색으로 3번 깜빡일 때까지 5~10초</strong> 누르고, 메모는 <strong style="font-weight:700;color:#111111;">START</strong>를 눌러 막대 4개가 표시된 뒤 두 번 깜빡이게 해요.</li></ol>
+<div style="background:#fff1ee;border:1px solid #f6c9bf;border-left:5px solid #dc2626;border-radius:12px;padding:14px 16px;margin:16px 0 20px;">
+<p style="font-size:16px;font-weight:700;color:#a3211b;line-height:1.5;margin:0 0 8px;">⚠️ 주의사항</p>
+<ul style="margin:0;padding-left:18px;">
+<li style="font-size:15px;color:#222222;line-height:1.78;margin:0 0 5px;">스마트라이트·메모는 <strong style="font-weight:700;color:#111111;">식기세척기나 물에 담그면 안 돼요</strong>. 흐르는 물에 가볍게 헹구고 부드러운 수건으로 말려요.</li>
+<li style="font-size:15px;color:#222222;line-height:1.78;margin:0 0 5px;">물통·깔때기는 스마트라이트·메모를 분리한 뒤 <strong style="font-weight:700;color:#111111;">50°C 이하</strong> 식기세척기 사용이 가능해요. 뚜껑은 모델별로 달라 설명서를 확인하세요.</li>
+<li style="font-size:15px;color:#222222;line-height:1.78;margin:0 0 5px;">정수기 본체는 <strong style="font-weight:700;color:#111111;">주 2~3회</strong> 따뜻한 물과 부드러운 스펀지로 씻고 건조해요. 필터 겉면도 흐르는 물에 주 2~3회 가볍게 헹궈요.</li>
+<li style="font-size:15px;color:#222222;line-height:1.78;margin:0 0 5px;">뜨거운 물로 정수하면 성능이 떨어질 수 있어요. 수돗물을 차갑거나 상온으로 사용하세요.</li>
+</ul>
+</div>
+<h2 style="font-size:19px;font-weight:700;color:#111111;margin-top:28px;margin-bottom:10px;line-height:1.45;">04 · 다 쓴 필터, 버리는 법과 재활용</h2>
+<p style="font-size:15px;color:#222222;line-height:1.8;margin:0 0 14px;">필터는 플라스틱 케이스 안에 메쉬·이온교환수지·입상활성탄이 들어 있는 <strong style="font-weight:700;color:#111111;">복합 재질</strong>이에요.<br>브리타 공식 안내에 케이스를 열어 분리하라는 말은 없어요.</p>
+<p style="font-size:15px;color:#222222;line-height:1.8;margin:0 0 14px;">그냥 버릴 때는 통째로 <strong style="font-weight:700;color:#111111;">종량제 봉투</strong>에 넣어요. 복합 재질이라 플라스틱 분리배출 대상이 아니에요.<br>모아서 재활용하고 싶다면 <strong style="font-weight:700;color:#111111;">브리타 그린 리프 멤버십</strong>을 쓰면 돼요.</p>
+<table style="border-collapse:collapse;width:100%;border:1px solid #dddddd;margin:14px 0 20px;font-size:14px;color:#222222;">
+<thead>
+<tr>
+<th style="border:1px solid #dddddd;background:#f5f5f5;padding:8px 6px;font-size:14px;font-weight:700;color:#111111;line-height:1.5;text-align:left;vertical-align:top;">방법</th>
+<th style="border:1px solid #dddddd;background:#f5f5f5;padding:8px 6px;font-size:14px;font-weight:700;color:#111111;line-height:1.5;text-align:left;vertical-align:top;">몇 개부터</th>
+<th style="border:1px solid #dddddd;background:#f5f5f5;padding:8px 6px;font-size:14px;font-weight:700;color:#111111;line-height:1.5;text-align:left;vertical-align:top;">하는 방법</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="border:1px solid #dddddd;padding:8px 6px;font-size:14px;color:#222222;line-height:1.55;text-align:left;vertical-align:top;">온라인 무료 수거</td>
+<td style="border:1px solid #dddddd;padding:8px 6px;font-size:14px;color:#222222;line-height:1.55;text-align:left;vertical-align:top;">12개 이상</td>
+<td style="border:1px solid #dddddd;padding:8px 6px;font-size:14px;color:#222222;line-height:1.55;text-align:left;vertical-align:top;">필터를 말린 뒤 테라사이클 회원가입 → 브리타 필터 재활용 신청 → 박스에 담아 현관 앞에 두면 영업일 3~4일 내 수거</td>
+</tr>
+<tr>
+<td style="border:1px solid #dddddd;padding:8px 6px;font-size:14px;color:#222222;line-height:1.55;text-align:left;vertical-align:top;">오프라인 수거함</td>
+<td style="border:1px solid #dddddd;padding:8px 6px;font-size:14px;color:#222222;line-height:1.55;text-align:left;vertical-align:top;">1개부터</td>
+<td style="border:1px solid #dddddd;padding:8px 6px;font-size:14px;color:#222222;line-height:1.55;text-align:left;vertical-align:top;">이마트 '가플지우' 수거함, 전국 제로웨이스트숍에 말린 필터를 넣기</td>
+</tr>
+<tr>
+<td style="border:1px solid #dddddd;padding:8px 6px;font-size:14px;color:#222222;line-height:1.55;text-align:left;vertical-align:top;">그냥 폐기</td>
+<td style="border:1px solid #dddddd;padding:8px 6px;font-size:14px;color:#222222;line-height:1.55;text-align:left;vertical-align:top;">1개부터</td>
+<td style="border:1px solid #dddddd;padding:8px 6px;font-size:14px;color:#222222;line-height:1.55;text-align:left;vertical-align:top;">말리지 않고 통째로 종량제 봉투</td>
+</tr>
+</tbody>
+</table>
+<ul style="margin:6px 0 14px;padding-left:20px;"><li style="font-size:15px;color:#222222;line-height:1.78;margin:0 0 5px;">마지막으로 사용한 필터는 <strong style="font-weight:700;color:#111111;">3~4일 말려서</strong> 넣어요.</li><li style="font-size:15px;color:#222222;line-height:1.78;margin:0 0 5px;">온라인 수거 박스는 너무 크지 않게, 한 상자 <strong style="font-weight:700;color:#111111;">20kg 이하</strong>로 보내요.</li><li style="font-size:15px;color:#222222;line-height:1.78;margin:0 0 5px;">수거 품목은 <strong style="font-weight:700;color:#111111;">브리타 필터만</strong> 가능해요. 타 브랜드 필터는 재활용할 수 없어요.</li></ul>
+<div class="photo-slot">
+<p style="margin:0 0 8px;padding:10px 12px;border:1px dashed #e67e00;background:#fff7ea;color:#b35c00;font-weight:700;font-size:15px;line-height:1.6;text-align:center;border-radius:8px;">[사진 3 넣기] 브리타 필터 버리는 법 3가지 카드</p>
+<div class="photo-preview no-copy">
+<img class="photo-img" src="img/blog06_card_recycle.png" alt="브리타 필터 버리는 법 3가지 카드" loading="lazy">
+<div class="photo-btns"><a class="pbtn" href="img/blog06_card_recycle.png" target="_blank" rel="noopener">🔍 크게 보기</a><a class="pbtn" href="img/blog06_card_recycle.png" download="blog06_card_recycle.png">⬇ 사진 저장</a></div>
+<p class="photo-cap">사진을 길게 눌러 저장하거나 버튼으로 저장한 뒤, 블로그의 [사진 3 넣기] 자리에 올려 주세요. (복사할 때 이 미리보기는 빠져요)</p>
+</div>
+</div>
+<h2 style="font-size:19px;font-weight:700;color:#111111;margin-top:28px;margin-bottom:10px;line-height:1.45;">05 · ❓ 자주 묻는 질문 Q&amp;A</h2>
+<p style="font-size:15px;font-weight:700;color:#111111;line-height:1.7;margin:16px 0 2px;">Q. 물을 적게 마시는데 4주를 꼭 지켜야 하나요?</p>
+<p style="font-size:15px;color:#222222;line-height:1.78;margin:0 0 10px;">A. 공식 FAQ는 하루 음용량이 현저히 적으면 1~2달 사용은 가능하지만, 최적 성능을 위해 2개월 이상 사용은 권장하지 않는다고 안내해요.</p>
+<p style="font-size:15px;font-weight:700;color:#111111;line-height:1.7;margin:16px 0 2px;">Q. 필터를 바꿨는데 빨간불이 계속 켜져 있어요.</p>
+<p style="font-size:15px;color:#222222;line-height:1.78;margin:0 0 10px;">A. 표시 초기화를 하지 않으면 계속 빨간색이에요. 스마트라이트는 녹색이 3번 깜빡일 때까지, 메모는 START를 다시 눌러 주세요. 그래도 그대로면 브리타 고객센터(080-740-5900)에 문의하세요.</p>
+<p style="font-size:15px;font-weight:700;color:#111111;line-height:1.7;margin:16px 0 2px;">Q. 필터를 씻어서 다시 쓸 수 있나요?</p>
+<p style="font-size:15px;color:#222222;line-height:1.78;margin:0 0 10px;">A. 아닙니다. 겉면은 흐르는 물에 가볍게 헹굴 수 있지만, 내부를 씻어 재사용하는 방식이 아니에요. 교체 주기가 되면 새 필터로 바꿔 주세요.</p>
+<p style="font-size:15px;font-weight:700;color:#111111;line-height:1.7;margin:16px 0 2px;">Q. 라임스케일 엑스퍼트는 아무나 써도 되나요?</p>
+<p style="font-size:15px;color:#222222;line-height:1.78;margin:0 0 10px;">A. 두 필터 모두 모든 브리타 정수기와 호환돼요. 석회질이 많은 지역이거나 커피·차 맛, 주방기기 보호가 목표라면 라임스케일 엑스퍼트, 일반적인 수돗물이라면 퓨어 퍼포먼스면 충분해요.</p>
+<div style="background:#f0f8f2;border:1px solid #c6e5d0;border-left:5px solid #15803d;border-radius:12px;padding:14px 16px;margin:16px 0 20px;">
+<p style="font-size:16px;font-weight:700;color:#0f5c2d;line-height:1.5;margin:0 0 8px;">✅ 구매·관리 전 최종 체크</p>
+<ul style="margin:0;padding-left:18px;">
+<li style="font-size:15px;color:#222222;line-height:1.78;margin:0 0 5px;">☑ 교체 시기: <strong style="font-weight:700;color:#111111;">4주(28일)</strong> 또는 <strong style="font-weight:700;color:#111111;">150L</strong> 중 먼저 오는 쪽</li>
+<li style="font-size:15px;color:#222222;line-height:1.78;margin:0 0 5px;">☑ 표시등 빨간불·메모 막대 0개 → 새 필터로 교체</li>
+<li style="font-size:15px;color:#222222;line-height:1.78;margin:0 0 5px;">☑ 교체 후 스마트라이트·메모 <strong style="font-weight:700;color:#111111;">표시 초기화</strong>까지</li>
+<li style="font-size:15px;color:#222222;line-height:1.78;margin:0 0 5px;">☑ 새 필터는 찬물에 담가 기포를 빼고 <strong style="font-weight:700;color:#111111;">첫 2회 정수 물은 버리기</strong></li>
+<li style="font-size:15px;color:#222222;line-height:1.78;margin:0 0 5px;">☑ 다 쓴 필터는 <strong style="font-weight:700;color:#111111;">종량제 봉투</strong> 또는 <strong style="font-weight:700;color:#111111;">그린 리프 멤버십(12개 이상 무료 수거)</strong></li>
+<li style="font-size:15px;color:#222222;line-height:1.78;margin:0 0 5px;">☑ 정수한 물은 <strong style="font-weight:700;color:#111111;">24시간 이내</strong> 음용</li>
+</ul>
+</div>
+<p style="font-size:15px;color:#222222;line-height:1.8;margin:0 0 14px;">교체 시기가 됐다면, 아래 3개입이 4인 가구 기준 약 3개월분이에요.</p>
+<p style="margin:22px 0 4px;font-size:15px;line-height:1.6;font-weight:700;color:#111111;"><a href="https://link.coupang.com/a/jDf37qRDem" style="color:#1a73e8;font-weight:700;text-decoration:underline;">👉 브리타 막스트라 프로 퓨어 퍼포먼스 3개입 확인하기 (쿠팡 파트너스)</a></p>
+<p style="margin:0 0 8px;font-size:15px;line-height:1.6;word-break:break-all;"><a href="https://link.coupang.com/a/jDf37qRDem" style="color:#1a73e8;text-decoration:underline;">https://link.coupang.com/a/jDf37qRDem</a></p>
+<p style="margin:22px 0 4px;font-size:15px;line-height:1.6;font-weight:700;color:#111111;"><a href="https://naver.me/5Z1Z2b75" style="color:#1a73e8;font-weight:700;text-decoration:underline;">👉 네이버에서 가격·혜택 확인하기 (쇼핑 커넥트)</a></p>
+<p style="margin:0 0 8px;font-size:15px;line-height:1.6;word-break:break-all;"><a href="https://naver.me/5Z1Z2b75" style="color:#1a73e8;text-decoration:underline;">https://naver.me/5Z1Z2b75</a></p>
+<p style="font-size:13px;color:#666666;line-height:1.65;margin:0 0 16px;">※ 위 가격은 2026년 12월 20일 판매 페이지 기준이며, 쿠폰·옵션·재고에 따라 달라질 수 있어요.</p>
+<p style="font-size:15px;color:#222222;line-height:1.8;margin:0 0 14px;">이어서 읽으면 좋은 글: 01편에서 브리타 막스트라 프로 3p의 스펙과 생수·렌탈 비용 비교를 다뤘어요. 다음 글에서는 겨울철 자동차 워셔액과 부동액 보충법을 정리해요.</p>
+<p style="font-size:14px;color:#1a73e8;font-weight:600;line-height:1.9;margin:22px 0 0;">#브리타필터 #브리타정수기필터 #브리타필터교체주기 #브리타필터교체방법 #막스트라프로 #브리타스마트라이트 #브리타필터버리는법 #브리타필터재활용 #브리타그린리프 #정수기필터 #정수기필터교체 #주방살림 #살림정보 #생활정보</p>
+    </div>
+  </section>
+  <section class="post new" id="p07">
+    <div class="post-head">
+      <span class="num">07</span>
+      <h2>겨울철 워셔액·부동액 차이, 보충 방법·결빙 예방법 <span class="newbadge">NEW · 정보성 TOP 3</span></h2>
+    </div>
+
+    <div class="note">
+      <h3>📷 사진 자리 (미리보기에서 길게 눌러 저장 → 그 자리에 올리기)</h3>
+      <ul>
+      <li><b>[사진 1 넣기]</b> ← <code>downloads/blog07_washer_hero.png</code> <i>(연출 이미지 — 캡션에 꼭 적기)</i></li>
+      <li><b>[사진 2 넣기]</b> ← <code>downloads/blog07_card_table.png</code></li>
+      <li><b>[사진 3 넣기]</b> ← <code>downloads/blog07_card_checklist.png</code></li>
+      </ul>
+      <p style="margin:4px 0 0;">본문의 <b>[사진 N 넣기]</b> 자리를 지우고, 그 자리에 사진을 올려 주세요. 사진 미리보기와 저장 버튼은 <b>복사할 때 자동으로 빠져요</b>.</p>
+      <h3>🧾 대가성 문구 현황</h3>
+      <p style="margin:0;">본문 맨 첫 두 줄에 <b>쿠팡 파트너스</b>·<b>네이버 쇼핑 커넥트</b> 표준 문구 2줄이 <b>주황색·굵게·15px</b>로 들어 있어요. <span class="pending">링크 자리</span> 본문 아래 제휴 링크 자리는 아직 링크가 없어 자리 표시만 있어요.</p><p style="margin:6px 0 0;">발행 시 <b>제휴 링크를 넣는다면 이 문구 2줄을 그대로 유지</b>하고, 링크 없이 발행한다면 문구 2줄과 링크 자리 표시를 지워 주세요.</p>
+      <h3>🏷 카테고리 · 제목</h3>
+      <p style="margin:0;">카테고리 추천: <b>살림·주방템 &gt; 자동차 관리</b></p>
+      <p class="title2">2안 제목: 워셔액과 부동액 꼭 섞으면 안 되는 이유 — 겨울철 자동차 월동 체크리스트</p>
+    </div>
+
+    <div class="actions">
+      <button type="button" class="btn primary" onclick="copyRich('p07')">📋 본문 서식째 복사 (표·색·굵게 포함)</button>
+      <div class="row">
+        <button type="button" class="btn" onclick="copyTitle('p07')">제목 1안 복사</button>
+        <button type="button" class="btn" onclick="copyPlainTitle('p07', 2)">제목 2안 복사</button>
+      </div>
+      <button type="button" class="btn ghost" onclick="manualSelect('p07')">자동 복사가 안 될 때 → 본문 전체 선택</button>
+    </div>
+    <p class="status" id="status-p07" role="status" aria-live="polite"></p>
+
+    <p class="article-label">↓ 복사될 본문 (자동이 안 되면 여기를 길게 눌러 전체 선택 → 복사)</p>
+    <div class="article" id="article-p07" data-title1="겨울철 워셔액 종류와 부동액 보충법 — 에탄올·메탄올 구분과 어는점 한 표 정리" data-title2="워셔액과 부동액 꼭 섞으면 안 되는 이유 — 겨울철 자동차 월동 체크리스트">
+<p style="color:#ea580c;font-weight:700;font-size:15px;line-height:1.7;margin:0 0 6px;">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받고 있습니다.</p>
+<p style="color:#ea580c;font-weight:700;font-size:15px;line-height:1.7;margin:0 0 6px;">이 포스팅은 네이버 쇼핑 커넥트 활동의 일환으로, 판매 발생 시 수수료를 제공받습니다.</p>
+<p style="font-size:15px;color:#222222;line-height:1.8;margin:0 0 14px;">아침에 차에 올랐는데 앞유리가 성에로 덮여 있거나, 워셔액을 넣었는데도 경고등이 그대로일 때 있으죠.<br>겨울엔 워셔액 한 통이, 부동액 농도 몇 %가 운전을 좌우해요.<br>국내 안전기준과 현대·기아 취급설명서 기준으로 둘의 차이와 보충법을 정리했어요.</p>
+<div style="background:#fff6ea;border:1px solid #ffdfc0;border-left:5px solid #ff6a4d;border-radius:12px;padding:14px 16px;margin:16px 0 20px;">
+<p style="font-size:16px;font-weight:700;color:#a8430f;line-height:1.5;margin:0 0 8px;">📌 핵심 3줄 요약</p>
+<ul style="margin:0;padding-left:18px;">
+<li style="font-size:15px;color:#222222;line-height:1.78;margin:0 0 5px;">국내 워셔액은 <strong style="font-weight:700;color:#111111;">에탄올 주성분</strong>이 기준이고 <strong style="font-weight:700;color:#111111;">메탄올은 0.6% 이하</strong>, 원액 어는점은 <strong style="font-weight:700;color:#111111;">-25℃ 이하</strong>예요.</li>
+<li style="font-size:15px;color:#222222;line-height:1.78;margin:0 0 5px;"><strong style="font-weight:700;color:#111111;">워셔액과 부동액은 전혀 다른 액체</strong>예요. 섞지 말고, 부동액은 <strong style="font-weight:700;color:#111111;">엔진이 식은 뒤</strong> 같은 규격·색으로 보조탱크 MAX선까지만 보충해요.</li>
+<li style="font-size:15px;color:#222222;line-height:1.78;margin:0 0 5px;">물을 섞으면 <strong style="font-weight:700;color:#111111;">어는점이 올라가요</strong>. 라벨의 혼합비율표를 보고 맞춰야 한파에도 얼지 않아요.</li>
+</ul>
+</div>
+<div class="photo-slot">
+<p style="margin:0 0 8px;padding:10px 12px;border:1px dashed #e67e00;background:#fff7ea;color:#b35c00;font-weight:700;font-size:15px;line-height:1.6;text-align:center;border-radius:8px;">[사진 1 넣기] 성에 낀 앞유리 앞의 워셔액과 스크래퍼 (연출 이미지)</p>
+<div class="photo-preview no-copy">
+<img class="photo-img" src="img/blog07_washer_hero.png" alt="성에 낀 앞유리 앞의 워셔액과 스크래퍼 (연출 이미지)" loading="lazy">
+<div class="photo-btns"><a class="pbtn" href="img/blog07_washer_hero.png" target="_blank" rel="noopener">🔍 크게 보기</a><a class="pbtn" href="img/blog07_washer_hero.png" download="blog07_washer_hero.png">⬇ 사진 저장</a></div>
+<p class="photo-cap">사진을 길게 눌러 저장하거나 버튼으로 저장한 뒤, 블로그의 [사진 1 넣기] 자리에 올려 주세요. (복사할 때 이 미리보기는 빠져요)</p>
+</div>
+</div>
+<h2 style="font-size:19px;font-weight:700;color:#111111;margin-top:28px;margin-bottom:10px;line-height:1.45;">01 · 워셔액과 부동액, 뭐가 다른가요?</h2>
+<p style="font-size:15px;color:#222222;line-height:1.8;margin:0 0 14px;">둘 다 "차에 넣는 액체"라 헷갈리기 쉽지만, 넣는 곳도 하는 일도 달라요.</p>
+<table style="border-collapse:collapse;width:100%;border:1px solid #dddddd;margin:14px 0 20px;font-size:14px;color:#222222;">
+<thead>
+<tr>
+<th style="border:1px solid #dddddd;background:#f5f5f5;padding:8px 6px;font-size:14px;font-weight:700;color:#111111;line-height:1.5;text-align:left;vertical-align:top;">구분</th>
+<th style="border:1px solid #dddddd;background:#f5f5f5;padding:8px 6px;font-size:14px;font-weight:700;color:#111111;line-height:1.5;text-align:left;vertical-align:top;">워셔액</th>
+<th style="border:1px solid #dddddd;background:#f5f5f5;padding:8px 6px;font-size:14px;font-weight:700;color:#111111;line-height:1.5;text-align:left;vertical-align:top;">부동액(냉각수)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="border:1px solid #dddddd;padding:8px 6px;font-size:14px;color:#222222;line-height:1.55;text-align:left;vertical-align:top;">넣는 곳</td>
+<td style="border:1px solid #dddddd;padding:8px 6px;font-size:14px;color:#222222;line-height:1.55;text-align:left;vertical-align:top;">앞·뒤 유리 세정액 탱크</td>
+<td style="border:1px solid #dddddd;padding:8px 6px;font-size:14px;color:#222222;line-height:1.55;text-align:left;vertical-align:top;">엔진 냉각수 보조탱크(라디에이터)</td>
+</tr>
+<tr>
+<td style="border:1px solid #dddddd;padding:8px 6px;font-size:14px;color:#222222;line-height:1.55;text-align:left;vertical-align:top;">하는 일</td>
+<td style="border:1px solid #dddddd;padding:8px 6px;font-size:14px;color:#222222;line-height:1.55;text-align:left;vertical-align:top;">유리 세정·발수</td>
+<td style="border:1px solid #dddddd;padding:8px 6px;font-size:14px;color:#222222;line-height:1.55;text-align:left;vertical-align:top;">엔진 냉각 + 동결·부식 방지</td>
+</tr>
+<tr>
+<td style="border:1px solid #dddddd;padding:8px 6px;font-size:14px;color:#222222;line-height:1.55;text-align:left;vertical-align:top;">주성분</td>
+<td style="border:1px solid #dddddd;padding:8px 6px;font-size:14px;color:#222222;line-height:1.55;text-align:left;vertical-align:top;">에탄올(국내 기준), 발수용은 실리콘 첨가</td>
+<td style="border:1px solid #dddddd;padding:8px 6px;font-size:14px;color:#222222;line-height:1.55;text-align:left;vertical-align:top;">에틸렌글리콜 계열(차량 지정 규격)</td>
+</tr>
+<tr>
+<td style="border:1px solid #dddddd;padding:8px 6px;font-size:14px;color:#222222;line-height:1.55;text-align:left;vertical-align:top;">섞으면?</td>
+<td style="border:1px solid #dddddd;padding:8px 6px;font-size:14px;color:#222222;line-height:1.55;text-align:left;vertical-align:top;">부동액과 섞지 않기</td>
+<td style="border:1px solid #dddddd;padding:8px 6px;font-size:14px;color:#222222;line-height:1.55;text-align:left;vertical-align:top;">워셔액과 섞지 않기</td>
+</tr>
+<tr>
+<td style="border:1px solid #dddddd;padding:8px 6px;font-size:14px;color:#222222;line-height:1.55;text-align:left;vertical-align:top;">관리</td>
+<td style="border:1px solid #dddddd;padding:8px 6px;font-size:14px;color:#222222;line-height:1.55;text-align:left;vertical-align:top;">필요할 때 보충(겨울철 자주)</td>
+<td style="border:1px solid #dddddd;padding:8px 6px;font-size:14px;color:#222222;line-height:1.55;text-align:left;vertical-align:top;">냉각수량 수시 점검, 교체는 설명서 주기</td>
+</tr>
+</tbody>
+</table>
+<div style="background:#fff1ee;border:1px solid #f6c9bf;border-left:5px solid #dc2626;border-radius:12px;padding:14px 16px;margin:16px 0 20px;">
+<p style="font-size:16px;font-weight:700;color:#a3211b;line-height:1.5;margin:0 0 8px;">⚠️ 주의사항</p>
+<ul style="margin:0;padding-left:18px;">
+<li style="font-size:15px;color:#222222;line-height:1.78;margin:0 0 5px;">워셔액 탱크와 냉각수 보조탱크를 헷갈리면 큰일이에요. 뚜껑의 <strong style="font-weight:700;color:#111111;">아이콘</strong>을 꼭 확인하세요. 워셔액은 물줄기가 나가는 유리 모양, 냉각수는 온도계·물결 모양이에요.</li>
+<li style="font-size:15px;color:#222222;line-height:1.78;margin:0 0 5px;">부동액은 <strong style="font-weight:700;color:#111111;">같은 규격·같은 색</strong>으로만 보충해요. 다른 종류의 부동액·방청제·시판 LLC를 섞지 마세요.</li>
+<li style="font-size:15px;color:#222222;line-height:1.78;margin:0 0 5px;">현대차 설명서는 알코올·메탄올 계열 냉각수를 쓰지 말라고 안내해요. 엔진 부품이 알루미늄이라 인산염계 에틸렌글리콜 냉각수로 보호해야 해요.</li>
+</ul>
+</div>
+<h2 style="font-size:19px;font-weight:700;color:#111111;margin-top:28px;margin-bottom:10px;line-height:1.45;">02 · 워셔액, 라벨에서 무엇을 봐야 할까요?</h2>
+<p style="font-size:15px;color:#222222;line-height:1.8;margin:0 0 14px;">국내 자동차용 워셔액은 <strong style="font-weight:700;color:#111111;">안전확인대상 생활화학제품</strong>이에요.<br>「안전확인대상생활화학제품 지정 및 안전·표시기준」의 자동차용 워셔액 기준을 보면 이래요.</p>
+<ul style="margin:6px 0 14px;padding-left:20px;"><li style="font-size:15px;color:#222222;line-height:1.78;margin:0 0 5px;">일반용·발수용 모두 <strong style="font-weight:700;color:#111111;">에탄올을 주성분</strong>으로 사용해요.</li><li style="font-size:15px;color:#222222;line-height:1.78;margin:0 0 5px;"><strong style="font-weight:700;color:#111111;">메탄올 0.6%(w/w) 이하</strong>만 허용돼요.</li><li style="font-size:15px;color:#222222;line-height:1.78;margin:0 0 5px;"><strong style="font-weight:700;color:#111111;">원액 어는점 -25.0℃ 이하</strong>를 충족해야 해요.</li><li style="font-size:15px;color:#222222;line-height:1.78;margin:0 0 5px;">라벨에는 어는점을 <strong style="font-weight:700;color:#111111;">물과의 혼합비율별로</strong> 표시해요.</li></ul>
+<p style="font-size:15px;color:#222222;line-height:1.8;margin:0 0 14px;">그래서 "사계절용"이라는 문구보다 <strong style="font-weight:700;color:#111111;">라벨의 어는점 표</strong>가 중요해요.<br>물을 넣을수록 어는점이 올라가기 때문에, 내 지역 최저기온보다 여유 있게 낮은 표시를 골라야 해요.</p>
+<table style="border-collapse:collapse;width:100%;border:1px solid #dddddd;margin:14px 0 20px;font-size:14px;color:#222222;">
+<thead>
+<tr>
+<th style="border:1px solid #dddddd;background:#f5f5f5;padding:8px 6px;font-size:14px;font-weight:700;color:#111111;line-height:1.5;text-align:left;vertical-align:top;">종류</th>
+<th style="border:1px solid #dddddd;background:#f5f5f5;padding:8px 6px;font-size:14px;font-weight:700;color:#111111;line-height:1.5;text-align:left;vertical-align:top;">주성분·특징</th>
+<th style="border:1px solid #dddddd;background:#f5f5f5;padding:8px 6px;font-size:14px;font-weight:700;color:#111111;line-height:1.5;text-align:left;vertical-align:top;">어는점 표시</th>
+<th style="border:1px solid #dddddd;background:#f5f5f5;padding:8px 6px;font-size:14px;font-weight:700;color:#111111;line-height:1.5;text-align:left;vertical-align:top;">이런 경우</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="border:1px solid #dddddd;padding:8px 6px;font-size:14px;color:#222222;line-height:1.55;text-align:left;vertical-align:top;">일반용(에탄올)</td>
+<td style="border:1px solid #dddddd;padding:8px 6px;font-size:14px;color:#222222;line-height:1.55;text-align:left;vertical-align:top;">에탄올 주성분, 세정 중심</td>
+<td style="border:1px solid #dddddd;padding:8px 6px;font-size:14px;color:#222222;line-height:1.55;text-align:left;vertical-align:top;">원액 -25℃ 이하(기준)</td>
+<td style="border:1px solid #dddddd;padding:8px 6px;font-size:14px;color:#222222;line-height:1.55;text-align:left;vertical-align:top;">대부분 지역의 겨울</td>
+</tr>
+<tr>
+<td style="border:1px solid #dddddd;padding:8px 6px;font-size:14px;color:#222222;line-height:1.55;text-align:left;vertical-align:top;">발수용(에탄올+실리콘)</td>
+<td style="border:1px solid #dddddd;padding:8px 6px;font-size:14px;color:#222222;line-height:1.55;text-align:left;vertical-align:top;">실리콘 성분을 더해 발수 기능</td>
+<td style="border:1px solid #dddddd;padding:8px 6px;font-size:14px;color:#222222;line-height:1.55;text-align:left;vertical-align:top;">원액 -25℃ 이하(기준)</td>
+<td style="border:1px solid #dddddd;padding:8px 6px;font-size:14px;color:#222222;line-height:1.55;text-align:left;vertical-align:top;">비가 잦고 고속 주행이 많은 경우</td>
+</tr>
+<tr>
+<td style="border:1px solid #dddddd;padding:8px 6px;font-size:14px;color:#222222;line-height:1.55;text-align:left;vertical-align:top;">농축형·사계절용</td>
+<td style="border:1px solid #dddddd;padding:8px 6px;font-size:14px;color:#222222;line-height:1.55;text-align:left;vertical-align:top;">물과 희석해서 쓰는 제품</td>
+<td style="border:1px solid #dddddd;padding:8px 6px;font-size:14px;color:#222222;line-height:1.55;text-align:left;vertical-align:top;">라벨의 혼합비율표 확인</td>
+<td style="border:1px solid #dddddd;padding:8px 6px;font-size:14px;color:#222222;line-height:1.55;text-align:left;vertical-align:top;">희석 비율을 지킬 수 있을 때</td>
+</tr>
+<tr>
+<td style="border:1px solid #dddddd;padding:8px 6px;font-size:14px;color:#222222;line-height:1.55;text-align:left;vertical-align:top;">인증 표시 없는 저가 제품</td>
+<td style="border:1px solid #dddddd;padding:8px 6px;font-size:14px;color:#222222;line-height:1.55;text-align:left;vertical-align:top;">메탄올 함량·어는점 확인 불가</td>
+<td style="border:1px solid #dddddd;padding:8px 6px;font-size:14px;color:#222222;line-height:1.55;text-align:left;vertical-align:top;">—</td>
+<td style="border:1px solid #dddddd;padding:8px 6px;font-size:14px;color:#222222;line-height:1.55;text-align:left;vertical-align:top;">피하는 게 안전</td>
+</tr>
+</tbody>
+</table>
+<div style="background:#edf8f5;border:1px solid #c5e8e0;border-left:5px solid #0f9d8c;border-radius:12px;padding:14px 16px;margin:16px 0 20px;">
+<p style="font-size:16px;font-weight:700;color:#0b6a5f;line-height:1.5;margin:0 0 8px;">💡 알아두면 좋은 꿀팁</p>
+<ul style="margin:0;padding-left:18px;">
+<li style="font-size:15px;color:#222222;line-height:1.78;margin:0 0 5px;">겨울철 한파 예보가 있으면 여름용 워셔액을 <strong style="font-weight:700;color:#111111;">모두 뺀 뒤</strong> 겨울용으로 채우세요. 남은 액과 섞이면 어는점이 올라가요.</li>
+<li style="font-size:15px;color:#222222;line-height:1.78;margin:0 0 5px;">워셔액이 얼면 펌프·호스에 무리가 갈 수 있어요. 영하 20℃ 아래로 떨어지는 지역이라면 원액 사용이 가장 간단해요.</li>
+<li style="font-size:15px;color:#222222;line-height:1.78;margin:0 0 5px;">발수용은 유리 발수 코팅이 목적이에요. 이미 발수 코팅이나 왁스를 한 차라면 일반용으로 충분해요.</li>
+<li style="font-size:15px;color:#222222;line-height:1.78;margin:0 0 5px;">앞유리 성에는 <strong style="font-weight:700;color:#111111;">스크래퍼·성에방지커버</strong>를 쓰세요. 카드·신용카드로 긁으면 유리에 흠집이 날 수 있어요.</li>
+</ul>
+</div>
+<div class="photo-slot">
+<p style="margin:0 0 8px;padding:10px 12px;border:1px dashed #e67e00;background:#fff7ea;color:#b35c00;font-weight:700;font-size:15px;line-height:1.6;text-align:center;border-radius:8px;">[사진 2 넣기] 워셔액·부동액 어는점 비교 카드</p>
+<div class="photo-preview no-copy">
+<img class="photo-img" src="img/blog07_card_table.png" alt="워셔액·부동액 어는점 비교 카드" loading="lazy">
+<div class="photo-btns"><a class="pbtn" href="img/blog07_card_table.png" target="_blank" rel="noopener">🔍 크게 보기</a><a class="pbtn" href="img/blog07_card_table.png" download="blog07_card_table.png">⬇ 사진 저장</a></div>
+<p class="photo-cap">사진을 길게 눌러 저장하거나 버튼으로 저장한 뒤, 블로그의 [사진 2 넣기] 자리에 올려 주세요. (복사할 때 이 미리보기는 빠져요)</p>
+</div>
+</div>
+<h2 style="font-size:19px;font-weight:700;color:#111111;margin-top:28px;margin-bottom:10px;line-height:1.45;">03 · 부동액(냉각수) 교환 주기와 보충 방법</h2>
+<p style="font-size:15px;color:#222222;line-height:1.8;margin:0 0 14px;">현대·기아 최신 취급설명서 기준 냉각수 교체 주기는 <strong style="font-weight:700;color:#111111;">최초 20만km 또는 10년</strong>, 그 이후는 <strong style="font-weight:700;color:#111111;">4만km 또는 2년</strong> 중 먼저 오는 쪽이에요.<br>산업통상자원부가 안내한 일반 기준은 <strong style="font-weight:700;color:#111111;">2년 또는 4만km</strong>이니, 오래된 차나 다른 브랜드는 내 차 설명서를 우선 확인하세요.</p>
+<p style="font-size:15px;color:#222222;line-height:1.8;margin:0 0 14px;">농도는 <strong style="font-weight:700;color:#111111;">35~60%</strong>를 유지해야 해요. 출고 때는 약 <strong style="font-weight:700;color:#111111;">45%</strong>이고, 농도별 어는점은 아래와 같아요.</p>
+<table style="border-collapse:collapse;width:100%;border:1px solid #dddddd;margin:14px 0 20px;font-size:14px;color:#222222;">
+<thead>
+<tr>
+<th style="border:1px solid #dddddd;background:#f5f5f5;padding:8px 6px;font-size:14px;font-weight:700;color:#111111;line-height:1.5;text-align:left;vertical-align:top;">주위 최저 온도</th>
+<th style="border:1px solid #dddddd;background:#f5f5f5;padding:8px 6px;font-size:14px;font-weight:700;color:#111111;line-height:1.5;text-align:left;vertical-align:top;">부동액</th>
+<th style="border:1px solid #dddddd;background:#f5f5f5;padding:8px 6px;font-size:14px;font-weight:700;color:#111111;line-height:1.5;text-align:left;vertical-align:top;">물</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="border:1px solid #dddddd;padding:8px 6px;font-size:14px;color:#222222;line-height:1.55;text-align:left;vertical-align:top;">-15℃</td>
+<td style="border:1px solid #dddddd;padding:8px 6px;font-size:14px;color:#222222;line-height:1.55;text-align:left;vertical-align:top;">35%</td>
+<td style="border:1px solid #dddddd;padding:8px 6px;font-size:14px;color:#222222;line-height:1.55;text-align:left;vertical-align:top;">65%</td>
+</tr>
+<tr>
+<td style="border:1px solid #dddddd;padding:8px 6px;font-size:14px;color:#222222;line-height:1.55;text-align:left;vertical-align:top;">-25℃</td>
+<td style="border:1px solid #dddddd;padding:8px 6px;font-size:14px;color:#222222;line-height:1.55;text-align:left;vertical-align:top;">40%</td>
+<td style="border:1px solid #dddddd;padding:8px 6px;font-size:14px;color:#222222;line-height:1.55;text-align:left;vertical-align:top;">60%</td>
+</tr>
+<tr>
+<td style="border:1px solid #dddddd;padding:8px 6px;font-size:14px;color:#222222;line-height:1.55;text-align:left;vertical-align:top;">-35℃</td>
+<td style="border:1px solid #dddddd;padding:8px 6px;font-size:14px;color:#222222;line-height:1.55;text-align:left;vertical-align:top;">50%</td>
+<td style="border:1px solid #dddddd;padding:8px 6px;font-size:14px;color:#222222;line-height:1.55;text-align:left;vertical-align:top;">50%</td>
+</tr>
+<tr>
+<td style="border:1px solid #dddddd;padding:8px 6px;font-size:14px;color:#222222;line-height:1.55;text-align:left;vertical-align:top;">-45℃</td>
+<td style="border:1px solid #dddddd;padding:8px 6px;font-size:14px;color:#222222;line-height:1.55;text-align:left;vertical-align:top;">60%</td>
+<td style="border:1px solid #dddddd;padding:8px 6px;font-size:14px;color:#222222;line-height:1.55;text-align:left;vertical-align:top;">40%</td>
+</tr>
+</tbody>
+</table>
+<ul style="margin:6px 0 14px;padding-left:20px;"><li style="font-size:15px;color:#222222;line-height:1.78;margin:0 0 5px;">보충은 <strong style="font-weight:700;color:#111111;">엔진이 충분히 식은 뒤</strong> 보조탱크의 F(MAX)와 L(MIN) 사이 눈금을 확인하고, 같은 규격·색 부동액을 <strong style="font-weight:700;color:#111111;">MAX선까지만</strong> 넣어요.</li><li style="font-size:15px;color:#222222;line-height:1.78;margin:0 0 5px;">냉각수 보조탱크 캡은 부직포나 두꺼운 헝겊으로 감싸 천천히 열어요.</li><li style="font-size:15px;color:#222222;line-height:1.78;margin:0 0 5px;">보충한 뒤 며칠 후에 냉각수양을 한 번 더 확인하고, 계속 줄면 정비소에서 누수를 점검받으세요.</li><li style="font-size:15px;color:#222222;line-height:1.78;margin:0 0 5px;"><strong style="font-weight:700;color:#111111;">물만 보충하면 농도가 묽어져</strong> 한파에 얼 수 있어요. 60%를 넘겨 진하게 넣어도 냉각 성능이 떨어지고 과열 위험이 커져요.</li></ul>
+<h2 style="font-size:19px;font-weight:700;color:#111111;margin-top:28px;margin-bottom:10px;line-height:1.45;">04 · 한파 전 월동 체크리스트</h2>
+<ol style="margin:6px 0 14px;padding-left:22px;"><li style="font-size:15px;color:#222222;line-height:1.78;margin:0 0 5px;">여름용 워셔액은 비우고, 라벨에 어는점·에탄올이 적힌 겨울용으로 교체해요.</li><li style="font-size:15px;color:#222222;line-height:1.78;margin:0 0 5px;">냉각수 보조탱크 눈금을 확인하고, 부족하면 엔진이 식은 뒤 같은 규격 부동액으로 보충해요.</li><li style="font-size:15px;color:#222222;line-height:1.78;margin:0 0 5px;">워셔액 탱크와 냉각수 보조탱크 뚜껑을 아이콘으로 확인해 섞지 않아요.</li><li style="font-size:15px;color:#222222;line-height:1.78;margin:0 0 5px;">부동액 농도가 35~60% 범위인지 확인하고, 교체 시기가 왔는지도 점검해요.</li><li style="font-size:15px;color:#222222;line-height:1.78;margin:0 0 5px;">성에는 스크래퍼·성에방지커버를 쓰고, 실내 김서림은 습기 제거와 김서림 방지제로 관리해요.</li><li style="font-size:15px;color:#222222;line-height:1.78;margin:0 0 5px;">한파에는 배터리 성능이 떨어지기 쉽고, 기온이 내려가면 타이어 공기압도 낮아지니 함께 점검해요.</li></ol>
+<div class="photo-slot">
+<p style="margin:0 0 8px;padding:10px 12px;border:1px dashed #e67e00;background:#fff7ea;color:#b35c00;font-weight:700;font-size:15px;line-height:1.6;text-align:center;border-radius:8px;">[사진 3 넣기] 한파 전 자동차 월동 체크 6가지 카드</p>
+<div class="photo-preview no-copy">
+<img class="photo-img" src="img/blog07_card_checklist.png" alt="한파 전 자동차 월동 체크 6가지 카드" loading="lazy">
+<div class="photo-btns"><a class="pbtn" href="img/blog07_card_checklist.png" target="_blank" rel="noopener">🔍 크게 보기</a><a class="pbtn" href="img/blog07_card_checklist.png" download="blog07_card_checklist.png">⬇ 사진 저장</a></div>
+<p class="photo-cap">사진을 길게 눌러 저장하거나 버튼으로 저장한 뒤, 블로그의 [사진 3 넣기] 자리에 올려 주세요. (복사할 때 이 미리보기는 빠져요)</p>
+</div>
+</div>
+<h2 style="font-size:19px;font-weight:700;color:#111111;margin-top:28px;margin-bottom:10px;line-height:1.45;">05 · ❓ 자주 묻는 질문 Q&amp;A</h2>
+<p style="font-size:15px;font-weight:700;color:#111111;line-height:1.7;margin:16px 0 2px;">Q. 워셔액에 물을 섞어도 되나요?</p>
+<p style="font-size:15px;color:#222222;line-height:1.78;margin:0 0 10px;">A. 라벨에 혼합비율별 어는점이 표시돼 있어요. 그 표를 보고 그 비율대로 섞으면 되지만, 임의로 물을 넣으면 어는점이 올라가 한파에 얼 수 있어요.</p>
+<p style="font-size:15px;font-weight:700;color:#111111;line-height:1.7;margin:16px 0 2px;">Q. "사계절용 워셔액" 하나면 겨울에도 되나요?</p>
+<p style="font-size:15px;color:#222222;line-height:1.78;margin:0 0 10px;">A. 제품마다 어는점이 달라요. 사계절용은 판매 문구이고, 실제 기준은 라벨에 적힌 원액 어는점과 혼합비율표예요.</p>
+<p style="font-size:15px;font-weight:700;color:#111111;line-height:1.7;margin:16px 0 2px;">Q. 부동액이 줄었는데 수돗물만 넣어도 되나요?</p>
+<p style="font-size:15px;color:#222222;line-height:1.78;margin:0 0 10px;">A. 잠깐은 될 수 있지만 물만 보충하면 농도가 낮아져 한파에 얼 위험이 생겨요. 같은 규격·색의 부동액을 엔진이 식은 뒤 MAX선까지만 보충하세요.</p>
+<p style="font-size:15px;font-weight:700;color:#111111;line-height:1.7;margin:16px 0 2px;">Q. 워셔액과 부동액을 실수로 섞으면 어떻게 되나요?</p>
+<p style="font-size:15px;color:#222222;line-height:1.78;margin:0 0 10px;">A. 넣지 마세요. 워셔액은 유리 세정·발수용이고 부동액은 엔진 냉각 회로용이라 서로 다른 제품이에요. 잘못 넣었다면 시동을 걸기 전에 정비소에 연락해 점검받는 게 안전해요.</p>
+<div style="background:#f0f8f2;border:1px solid #c6e5d0;border-left:5px solid #15803d;border-radius:12px;padding:14px 16px;margin:16px 0 20px;">
+<p style="font-size:16px;font-weight:700;color:#0f5c2d;line-height:1.5;margin:0 0 8px;">✅ 구매·관리 전 최종 체크</p>
+<ul style="margin:0;padding-left:18px;">
+<li style="font-size:15px;color:#222222;line-height:1.78;margin:0 0 5px;">☑ 겨울용 워셔액 라벨의 <strong style="font-weight:700;color:#111111;">어는점</strong>과 <strong style="font-weight:700;color:#111111;">에탄올</strong> 표시 확인</li>
+<li style="font-size:15px;color:#222222;line-height:1.78;margin:0 0 5px;">☑ 여름용 남은 액은 비우고 채우기</li>
+<li style="font-size:15px;color:#222222;line-height:1.78;margin:0 0 5px;">☑ 워셔액·부동액 뚜껑 아이콘으로 구분하기</li>
+<li style="font-size:15px;color:#222222;line-height:1.78;margin:0 0 5px;">☑ 부동액은 <strong style="font-weight:700;color:#111111;">엔진 식은 뒤</strong>, 같은 규격·색, MAX선까지</li>
+<li style="font-size:15px;color:#222222;line-height:1.78;margin:0 0 5px;">☑ 냉각수 농도 <strong style="font-weight:700;color:#111111;">35~60%</strong> 범위 확인</li>
+<li style="font-size:15px;color:#222222;line-height:1.78;margin:0 0 5px;">☑ 교체 주기: 최초 <strong style="font-weight:700;color:#111111;">20만km/10년</strong>, 이후 <strong style="font-weight:700;color:#111111;">4만km/2년</strong> (내 차 설명서 우선)</li>
+</ul>
+</div>
+<p style="font-size:15px;color:#222222;line-height:1.8;margin:0 0 14px;">아래 자리는 발행할 때 제휴 링크로 바꿔 넣는 곳이에요.</p>
+<p style="margin:14px 0;padding:11px 14px;border:1px dashed #e67e00;background:#fff7ea;color:#b35c00;font-weight:700;font-size:15px;line-height:1.6;text-align:center;border-radius:8px;">[쿠팡/네이버 쇼핑 커넥트 링크 넣기 — 에탄올 겨울용 워셔액]</p>
+<p style="margin:14px 0;padding:11px 14px;border:1px dashed #e67e00;background:#fff7ea;color:#b35c00;font-weight:700;font-size:15px;line-height:1.6;text-align:center;border-radius:8px;">[쿠팡/네이버 쇼핑 커넥트 링크 넣기 — 자동차 부동액(냉각수)]</p>
+<p style="margin:14px 0;padding:11px 14px;border:1px dashed #e67e00;background:#fff7ea;color:#b35c00;font-weight:700;font-size:15px;line-height:1.6;text-align:center;border-radius:8px;">[쿠팡/네이버 쇼핑 커넥트 링크 넣기 — 성에방지커버·스크래퍼]</p>
+<p style="font-size:13px;color:#666666;line-height:1.65;margin:0 0 16px;">※ 기준 확인일: 2026년 12월 30일. 가격과 재고는 판매 페이지에서 확인하세요.</p>
+<p style="font-size:15px;color:#222222;line-height:1.8;margin:0 0 14px;">이어서 읽으면 좋은 글: 다음 글에서는 커피머신 석회 제거 주기와 제조사별 세정제 기준을 정리해요.</p>
+<p style="font-size:14px;color:#1a73e8;font-weight:600;line-height:1.9;margin:22px 0 0;">#겨울워셔액 #워셔액종류 #워셔액넣는법 #워셔액경고등 #부동액보충 #부동액교환주기 #냉각수점검 #에탄올워셔액 #메탄올워셔액 #겨울자동차관리 #성에제거 #김서림방지 #월동준비 #자동차상식 #카생활</p>
+    </div>
+  </section>
+  <section class="post new" id="p08">
+    <div class="post-head">
+      <span class="num">08</span>
+      <h2>커피머신 석회 제거 주기·방법·주의사항 <span class="newbadge">NEW · 정보성 TOP 3</span></h2>
+    </div>
+
+    <div class="note">
+      <h3>📷 사진 자리 (미리보기에서 길게 눌러 저장 → 그 자리에 올리기)</h3>
+      <ul>
+      <li><b>[사진 1 넣기]</b> ← <code>downloads/blog08_coffee_hero.png</code> <i>(연출 이미지 — 캡션에 꼭 적기)</i></li>
+      <li><b>[사진 2 넣기]</b> ← <code>downloads/blog08_card_brands.png</code></li>
+      <li><b>[사진 3 넣기]</b> ← <code>downloads/blog08_card_steps.png</code></li>
+      </ul>
+      <p style="margin:4px 0 0;">본문의 <b>[사진 N 넣기]</b> 자리를 지우고, 그 자리에 사진을 올려 주세요. 사진 미리보기와 저장 버튼은 <b>복사할 때 자동으로 빠져요</b>.</p>
+      <h3>🧾 대가성 문구 현황</h3>
+      <p style="margin:0;">본문 맨 첫 두 줄에 <b>쿠팡 파트너스</b>·<b>네이버 쇼핑 커넥트</b> 표준 문구 2줄이 <b>주황색·굵게·15px</b>로 들어 있어요. <span class="pending">링크 자리</span> 본문 아래 제휴 링크 자리는 아직 링크가 없어 자리 표시만 있어요.</p><p style="margin:6px 0 0;">발행 시 <b>제휴 링크를 넣는다면 이 문구 2줄을 그대로 유지</b>하고, 링크 없이 발행한다면 문구 2줄과 링크 자리 표시를 지워 주세요.</p>
+      <h3>🏷 카테고리 · 제목</h3>
+      <p style="margin:0;">카테고리 추천: <b>살림·주방템 &gt; 주방가전</b></p>
+      <p class="title2">2안 제목: 커피머신 구연산 세척, 아무 머신에나 부어도 될까? 브랜드별 OK·NG와 체크리스트</p>
+    </div>
+
+    <div class="actions">
+      <button type="button" class="btn primary" onclick="copyRich('p08')">📋 본문 서식째 복사 (표·색·굵게 포함)</button>
+      <div class="row">
+        <button type="button" class="btn" onclick="copyTitle('p08')">제목 1안 복사</button>
+        <button type="button" class="btn" onclick="copyPlainTitle('p08', 2)">제목 2안 복사</button>
+      </div>
+      <button type="button" class="btn ghost" onclick="manualSelect('p08')">자동 복사가 안 될 때 → 본문 전체 선택</button>
+    </div>
+    <p class="status" id="status-p08" role="status" aria-live="polite"></p>
+
+    <p class="article-label">↓ 복사될 본문 (자동이 안 되면 여기를 길게 눌러 전체 선택 → 복사)</p>
+    <div class="article" id="article-p08" data-title1="커피머신 석회 제거 주기·방법 — 드롱기·필립스·네스프레소 제조사 기준 정리" data-title2="커피머신 구연산 세척, 아무 머신에나 부어도 될까? 브랜드별 OK·NG와 체크리스트">
+<p style="color:#ea580c;font-weight:700;font-size:15px;line-height:1.7;margin:0 0 6px;">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받고 있습니다.</p>
+<p style="color:#ea580c;font-weight:700;font-size:15px;line-height:1.7;margin:0 0 6px;">이 포스팅은 네이버 쇼핑 커넥트 활동의 일환으로, 판매 발생 시 수수료를 제공받습니다.</p>
+<p style="font-size:15px;color:#222222;line-height:1.8;margin:0 0 14px;">커피머신에서 물이 평소보다 느리게 나오거나 맛이 밍밍해지면 석회질을 의심하게 되죠.<br>그런데 같은 "석회 제거"라도 필립스·드롱기·네스프레소·돌체구스토가 안내하는 방법이 서로 달라요.<br>구연산을 넣어도 되는 머신인지부터, 제조사 공식 안내 기준으로 정리했어요.</p>
+<div style="background:#fff6ea;border:1px solid #ffdfc0;border-left:5px solid #ff6a4d;border-radius:12px;padding:14px 16px;margin:16px 0 20px;">
+<p style="font-size:16px;font-weight:700;color:#a8430f;line-height:1.5;margin:0 0 8px;">📌 핵심 3줄 요약</p>
+<ul style="margin:0;padding-left:18px;">
+<li style="font-size:15px;color:#222222;line-height:1.78;margin:0 0 5px;">석회 제거 시기와 세정제는 <strong style="font-weight:700;color:#111111;">캘린더보다 머신 알림과 내 모델 설명서</strong>가 기준이에요.</li>
+<li style="font-size:15px;color:#222222;line-height:1.78;margin:0 0 5px;"><strong style="font-weight:700;color:#111111;">구연산·식초는 일괄 OK가 아니에요.</strong> 필립스 전자동·드롱기·JURA는 자사 전용 제거제만 안내해요.</li>
+<li style="font-size:15px;color:#222222;line-height:1.78;margin:0 0 5px;">네스프레소·돌체구스토는 국내 안내에서 <strong style="font-weight:700;color:#111111;">깨끗한 물만으로 하는 디스케일링</strong>을 안내하고, 네스프레소는 전용 키트도 함께 안내해요.</li>
+</ul>
+</div>
+<div class="photo-slot">
+<p style="margin:0 0 8px;padding:10px 12px;border:1px dashed #e67e00;background:#fff7ea;color:#b35c00;font-weight:700;font-size:15px;line-height:1.6;text-align:center;border-radius:8px;">[사진 1 넣기] 햇살 드는 주방 카운터의 전자동 커피머신과 커피 한 잔 (연출 이미지)</p>
+<div class="photo-preview no-copy">
+<img class="photo-img" src="img/blog08_coffee_hero.png" alt="햇살 드는 주방 카운터의 전자동 커피머신과 커피 한 잔 (연출 이미지)" loading="lazy">
+<div class="photo-btns"><a class="pbtn" href="img/blog08_coffee_hero.png" target="_blank" rel="noopener">🔍 크게 보기</a><a class="pbtn" href="img/blog08_coffee_hero.png" download="blog08_coffee_hero.png">⬇ 사진 저장</a></div>
+<p class="photo-cap">사진을 길게 눌러 저장하거나 버튼으로 저장한 뒤, 블로그의 [사진 1 넣기] 자리에 올려 주세요. (복사할 때 이 미리보기는 빠져요)</p>
+</div>
+</div>
+<h2 style="font-size:19px;font-weight:700;color:#111111;margin-top:28px;margin-bottom:10px;line-height:1.45;">01 · 석회질은 왜 생기고, 언제 제거할까요?</h2>
+<p style="font-size:15px;color:#222222;line-height:1.8;margin:0 0 14px;">수돗물에 녹아 있는 칼슘·마그네슘 같은 미네랄은 물을 가열하면 <strong style="font-weight:700;color:#111111;">석회(스케일)</strong>로 쌓여요.<br>그대로 두면 추출이 느려지고 맛이 떨어지며, 머신 고장으로 이어질 수 있어요.</p>
+<p style="font-size:15px;color:#222222;line-height:1.8;margin:0 0 14px;">제거 시기는 알림이 있는 머신이라면 <strong style="font-weight:700;color:#111111;">알림이 떴을 때</strong>가 우선이에요. 알림이 없는 모델은 설명서에 적힌 주기를 따라요.</p>
+<table style="border-collapse:collapse;width:100%;border:1px solid #dddddd;margin:14px 0 20px;font-size:14px;color:#222222;">
+<thead>
+<tr>
+<th style="border:1px solid #dddddd;background:#f5f5f5;padding:8px 6px;font-size:14px;font-weight:700;color:#111111;line-height:1.5;text-align:left;vertical-align:top;">브랜드·유형</th>
+<th style="border:1px solid #dddddd;background:#f5f5f5;padding:8px 6px;font-size:14px;font-weight:700;color:#111111;line-height:1.5;text-align:left;vertical-align:top;">권장 주기</th>
+<th style="border:1px solid #dddddd;background:#f5f5f5;padding:8px 6px;font-size:14px;font-weight:700;color:#111111;line-height:1.5;text-align:left;vertical-align:top;">알림·신호</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="border:1px solid #dddddd;padding:8px 6px;font-size:14px;color:#222222;line-height:1.55;text-align:left;vertical-align:top;">네스프레소(코리아 FAQ)</td>
+<td style="border:1px solid #dddddd;padding:8px 6px;font-size:14px;color:#222222;line-height:1.55;text-align:left;vertical-align:top;">주 40잔 기준 6개월, 주 10잔 이하 1년</td>
+<td style="border:1px solid #dddddd;padding:8px 6px;font-size:14px;color:#222222;line-height:1.55;text-align:left;vertical-align:top;">알림 있는 머신은 알림 시(픽시·이니시아·에센자미니는 알림 없음)</td>
+</tr>
+<tr>
+<td style="border:1px solid #dddddd;padding:8px 6px;font-size:14px;color:#222222;line-height:1.55;text-align:left;vertical-align:top;">네스프레소 에센자 미니</td>
+<td style="border:1px solid #dddddd;padding:8px 6px;font-size:14px;color:#222222;line-height:1.55;text-align:left;vertical-align:top;">물 경도별 300잔(높음)·600잔(중간)·1,200잔(낮음)</td>
+<td style="border:1px solid #dddddd;padding:8px 6px;font-size:14px;color:#222222;line-height:1.55;text-align:left;vertical-align:top;">설명서 표 기준</td>
+</tr>
+<tr>
+<td style="border:1px solid #dddddd;padding:8px 6px;font-size:14px;color:#222222;line-height:1.55;text-align:left;vertical-align:top;">돌체구스토 NEO</td>
+<td style="border:1px solid #dddddd;padding:8px 6px;font-size:14px;color:#222222;line-height:1.55;text-align:left;vertical-align:top;">6개월~1년에 한 번</td>
+<td style="border:1px solid #dddddd;padding:8px 6px;font-size:14px;color:#222222;line-height:1.55;text-align:left;vertical-align:top;">—</td>
+</tr>
+<tr>
+<td style="border:1px solid #dddddd;padding:8px 6px;font-size:14px;color:#222222;line-height:1.55;text-align:left;vertical-align:top;">돌체구스토 지니오 S</td>
+<td style="border:1px solid #dddddd;padding:8px 6px;font-size:14px;color:#222222;line-height:1.55;text-align:left;vertical-align:top;">최소 12개월마다</td>
+<td style="border:1px solid #dddddd;padding:8px 6px;font-size:14px;color:#222222;line-height:1.55;text-align:left;vertical-align:top;">300회 추출 후 세정 알람</td>
+</tr>
+<tr>
+<td style="border:1px solid #dddddd;padding:8px 6px;font-size:14px;color:#222222;line-height:1.55;text-align:left;vertical-align:top;">드롱기 반자동(EC230·EC235·EC260 등)</td>
+<td style="border:1px solid #dddddd;padding:8px 6px;font-size:14px;color:#222222;line-height:1.55;text-align:left;vertical-align:top;">커피 200잔마다(표시등 없는 모델)</td>
+<td style="border:1px solid #dddddd;padding:8px 6px;font-size:14px;color:#222222;line-height:1.55;text-align:left;vertical-align:top;">표시등 있는 모델은 알림 시</td>
+</tr>
+<tr>
+<td style="border:1px solid #dddddd;padding:8px 6px;font-size:14px;color:#222222;line-height:1.55;text-align:left;vertical-align:top;">드롱기 Dedica(EC685)</td>
+<td style="border:1px solid #dddddd;padding:8px 6px;font-size:14px;color:#222222;line-height:1.55;text-align:left;vertical-align:top;">표시등 알림 시</td>
+<td style="border:1px solid #dddddd;padding:8px 6px;font-size:14px;color:#222222;line-height:1.55;text-align:left;vertical-align:top;">주황색 키 표시등 깜박임</td>
+</tr>
+<tr>
+<td style="border:1px solid #dddddd;padding:8px 6px;font-size:14px;color:#222222;line-height:1.55;text-align:left;vertical-align:top;">필립스 전자동(800~3200·5000)</td>
+<td style="border:1px solid #dddddd;padding:8px 6px;font-size:14px;color:#222222;line-height:1.55;text-align:left;vertical-align:top;">표시등·메시지 알림 시</td>
+<td style="border:1px solid #dddddd;padding:8px 6px;font-size:14px;color:#222222;line-height:1.55;text-align:left;vertical-align:top;">석회질·세척 표시등 깜박임, 디스플레이 메시지</td>
+</tr>
+<tr>
+<td style="border:1px solid #dddddd;padding:8px 6px;font-size:14px;color:#222222;line-height:1.55;text-align:left;vertical-align:top;">필립스 드립 Daily</td>
+<td style="border:1px solid #dddddd;padding:8px 6px;font-size:14px;color:#222222;line-height:1.55;text-align:left;vertical-align:top;">2개월마다</td>
+<td style="border:1px solid #dddddd;padding:8px 6px;font-size:14px;color:#222222;line-height:1.55;text-align:left;vertical-align:top;">김이 과하거나 추출 시간이 길어질 때</td>
+</tr>
+<tr>
+<td style="border:1px solid #dddddd;padding:8px 6px;font-size:14px;color:#222222;line-height:1.55;text-align:left;vertical-align:top;">필립스 드립 Viva</td>
+<td style="border:1px solid #dddddd;padding:8px 6px;font-size:14px;color:#222222;line-height:1.55;text-align:left;vertical-align:top;">연수(18dH 이하) 연 2~3회, 경수 연 4~5회</td>
+<td style="border:1px solid #dddddd;padding:8px 6px;font-size:14px;color:#222222;line-height:1.55;text-align:left;vertical-align:top;">경도 기준</td>
+</tr>
+</tbody>
+</table>
+<p style="font-size:13px;color:#666666;line-height:1.65;margin:0 0 16px;">※ 위 표는 각 모델 설명서·고객지원 기준이에요. 다른 모델에 그대로 옮겨 쓰지 말고 내 모델 설명서를 확인하세요.</p>
+<p style="font-size:15px;color:#222222;line-height:1.8;margin:0 0 14px;">알림이 없는 머신이라도 증상으로 짐작할 수 있어요.<br>돌체구스토 코리아는 음료가 평소보다 느리게(심하면 한 방울씩) 나오거나, 차갑거나, 전원 버튼이 계속 주황색으로 켜져 있으면 디스케일링과 노즐 청소를 권해요.</p>
+<div style="background:#edf8f5;border:1px solid #c5e8e0;border-left:5px solid #0f9d8c;border-radius:12px;padding:14px 16px;margin:16px 0 20px;">
+<p style="font-size:16px;font-weight:700;color:#0b6a5f;line-height:1.5;margin:0 0 8px;">💡 알아두면 좋은 꿀팁</p>
+<ul style="margin:0;padding-left:18px;">
+<li style="font-size:15px;color:#222222;line-height:1.78;margin:0 0 5px;">물통·물받이·찌꺼기통·우유 노즐은 <strong style="font-weight:700;color:#111111;">매일~매주</strong> 씻어 주고, 석회 제거는 알림이나 설명서 주기대로 따로 해요.</li>
+<li style="font-size:15px;color:#222222;line-height:1.78;margin:0 0 5px;">물을 자주 갈아 주고 연수 필터를 쓰면 석회가 덜 쌓여요.</li>
+<li style="font-size:15px;color:#222222;line-height:1.78;margin:0 0 5px;">오래 쓰지 않은 머신은 첫 사용 전에 헹굼·세척을 한 번 해 주세요.</li>
+<li style="font-size:15px;color:#222222;line-height:1.78;margin:0 0 5px;"><strong style="font-weight:700;color:#111111;">전기포트는 구연산 세척이 일반적</strong>이지만 커피머신은 내부 보일러·밸브가 있어 모델별 안내가 달라요. 같은 방식으로 판단하면 안 돼요.</li>
+</ul>
+</div>
+<h2 style="font-size:19px;font-weight:700;color:#111111;margin-top:28px;margin-bottom:10px;line-height:1.45;">02 · 세정제, 무엇을 쓸 수 있나요? (제조사별)</h2>
+<p style="font-size:15px;color:#222222;line-height:1.8;margin:0 0 14px;">가장 헷갈리는 부분이에요. 같은 질문에 제조사마다 답이 다르고, 같은 필립스라도 전자동과 드립 커피메이커의 안내가 달라요.</p>
+<table style="border-collapse:collapse;width:100%;border:1px solid #dddddd;margin:14px 0 20px;font-size:14px;color:#222222;">
+<thead>
+<tr>
+<th style="border:1px solid #dddddd;background:#f5f5f5;padding:8px 6px;font-size:14px;font-weight:700;color:#111111;line-height:1.5;text-align:left;vertical-align:top;">브랜드·유형</th>
+<th style="border:1px solid #dddddd;background:#f5f5f5;padding:8px 6px;font-size:14px;font-weight:700;color:#111111;line-height:1.5;text-align:left;vertical-align:top;">물만으로</th>
+<th style="border:1px solid #dddddd;background:#f5f5f5;padding:8px 6px;font-size:14px;font-weight:700;color:#111111;line-height:1.5;text-align:left;vertical-align:top;">전용 제거제</th>
+<th style="border:1px solid #dddddd;background:#f5f5f5;padding:8px 6px;font-size:14px;font-weight:700;color:#111111;line-height:1.5;text-align:left;vertical-align:top;">식초·구연산</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="border:1px solid #dddddd;padding:8px 6px;font-size:14px;color:#222222;line-height:1.55;text-align:left;vertical-align:top;">필립스 전자동</td>
+<td style="border:1px solid #dddddd;padding:8px 6px;font-size:14px;color:#222222;line-height:1.55;text-align:left;vertical-align:top;">허용 안내 없음</td>
+<td style="border:1px solid #dddddd;padding:8px 6px;font-size:14px;color:#222222;line-height:1.55;text-align:left;vertical-align:top;">필립스 석회질 제거제(CA6700)만</td>
+<td style="border:1px solid #dddddd;padding:8px 6px;font-size:14px;color:#222222;line-height:1.55;text-align:left;vertical-align:top;">식초 등 산성 제거제 금지 · 구연산 허용 공식 문구 없음</td>
+</tr>
+<tr>
+<td style="border:1px solid #dddddd;padding:8px 6px;font-size:14px;color:#222222;line-height:1.55;text-align:left;vertical-align:top;">드롱기</td>
+<td style="border:1px solid #dddddd;padding:8px 6px;font-size:14px;color:#222222;line-height:1.55;text-align:left;vertical-align:top;">허용 안내 없음</td>
+<td style="border:1px solid #dddddd;padding:8px 6px;font-size:14px;color:#222222;line-height:1.55;text-align:left;vertical-align:top;">드롱기 디스케일러만(젖산 기반)</td>
+<td style="border:1px solid #dddddd;padding:8px 6px;font-size:14px;color:#222222;line-height:1.55;text-align:left;vertical-align:top;">식초·레몬즙(구연산) 금지·비권장, 부식·잔여 맛 우려</td>
+</tr>
+<tr>
+<td style="border:1px solid #dddddd;padding:8px 6px;font-size:14px;color:#222222;line-height:1.55;text-align:left;vertical-align:top;">네스프레소</td>
+<td style="border:1px solid #dddddd;padding:8px 6px;font-size:14px;color:#222222;line-height:1.55;text-align:left;vertical-align:top;">국내 일반 식수 환경에선 물만으로도 효과</td>
+<td style="border:1px solid #dddddd;padding:8px 6px;font-size:14px;color:#222222;line-height:1.55;text-align:left;vertical-align:top;">전용 디스케일링 키트</td>
+<td style="border:1px solid #dddddd;padding:8px 6px;font-size:14px;color:#222222;line-height:1.55;text-align:left;vertical-align:top;">전용 키트 외 허용 문구 없음</td>
+</tr>
+<tr>
+<td style="border:1px solid #dddddd;padding:8px 6px;font-size:14px;color:#222222;line-height:1.55;text-align:left;vertical-align:top;">돌체구스토</td>
+<td style="border:1px solid #dddddd;padding:8px 6px;font-size:14px;color:#222222;line-height:1.55;text-align:left;vertical-align:top;">깨끗한 물로 진행</td>
+<td style="border:1px solid #dddddd;padding:8px 6px;font-size:14px;color:#222222;line-height:1.55;text-align:left;vertical-align:top;">—</td>
+<td style="border:1px solid #dddddd;padding:8px 6px;font-size:14px;color:#222222;line-height:1.55;text-align:left;vertical-align:top;">NEO: 식초·다른 용액 사용 금지</td>
+</tr>
+<tr>
+<td style="border:1px solid #dddddd;padding:8px 6px;font-size:14px;color:#222222;line-height:1.55;text-align:left;vertical-align:top;">필립스 드립</td>
+<td style="border:1px solid #dddddd;padding:8px 6px;font-size:14px;color:#222222;line-height:1.55;text-align:left;vertical-align:top;">—</td>
+<td style="border:1px solid #dddddd;padding:8px 6px;font-size:14px;color:#222222;line-height:1.55;text-align:left;vertical-align:top;">Viva: 분말형 제거제 금지</td>
+<td style="border:1px solid #dddddd;padding:8px 6px;font-size:14px;color:#222222;line-height:1.55;text-align:left;vertical-align:top;">Daily·Viva: 백식초(4%) 사용</td>
+</tr>
+<tr>
+<td style="border:1px solid #dddddd;padding:8px 6px;font-size:14px;color:#222222;line-height:1.55;text-align:left;vertical-align:top;">제니퍼룸 전자동(JR-EM0212S)</td>
+<td style="border:1px solid #dddddd;padding:8px 6px;font-size:14px;color:#222222;line-height:1.55;text-align:left;vertical-align:top;">—</td>
+<td style="border:1px solid #dddddd;padding:8px 6px;font-size:14px;color:#222222;line-height:1.55;text-align:left;vertical-align:top;">—</td>
+<td style="border:1px solid #dddddd;padding:8px 6px;font-size:14px;color:#222222;line-height:1.55;text-align:left;vertical-align:top;">구연산 15g + 물 MAX 공식 안내, 식초는 금지</td>
+</tr>
+<tr>
+<td style="border:1px solid #dddddd;padding:8px 6px;font-size:14px;color:#222222;line-height:1.55;text-align:left;vertical-align:top;">JURA</td>
+<td style="border:1px solid #dddddd;padding:8px 6px;font-size:14px;color:#222222;line-height:1.55;text-align:left;vertical-align:top;">—</td>
+<td style="border:1px solid #dddddd;padding:8px 6px;font-size:14px;color:#222222;line-height:1.55;text-align:left;vertical-align:top;">JURA 디스케일링 정제만</td>
+<td style="border:1px solid #dddddd;padding:8px 6px;font-size:14px;color:#222222;line-height:1.55;text-align:left;vertical-align:top;">허용 문구 없음</td>
+</tr>
+</tbody>
+</table>
+<div style="background:#fff1ee;border:1px solid #f6c9bf;border-left:5px solid #dc2626;border-radius:12px;padding:14px 16px;margin:16px 0 20px;">
+<p style="font-size:16px;font-weight:700;color:#a3211b;line-height:1.5;margin:0 0 8px;">⚠️ 주의사항</p>
+<ul style="margin:0;padding-left:18px;">
+<li style="font-size:15px;color:#222222;line-height:1.78;margin:0 0 5px;"><strong style="font-weight:700;color:#111111;">보증 기간 중이라면 제조사가 지정한 정품 제거제를 쓰세요.</strong> 필립스는 전용 석회질 제거제를 쓰지 않으면 보증이 무효가 될 수 있다고 안내해요(세코 Picobaristo HD8927/06 안내 등).</li>
+<li style="font-size:15px;color:#222222;line-height:1.78;margin:0 0 5px;">드롱기는 부적절한 제거제로 생긴 고장은 보증 대상이 아니라고 안내해요.</li>
+<li style="font-size:15px;color:#222222;line-height:1.78;margin:0 0 5px;">산성 제거제는 피부와 눈을 자극할 수 있어요. 장갑을 끼고, 어린이 손이 닿지 않게 보관하세요.</li>
+<li style="font-size:15px;color:#222222;line-height:1.78;margin:0 0 5px;">정품 제거제도 "모든 커피머신용" 같은 범용 문구보다 <strong style="font-weight:700;color:#111111;">내 모델 설명서에 적힌 제품명</strong>과 일치하는지 확인하세요.</li>
+</ul>
+</div>
+<div class="photo-slot">
+<p style="margin:0 0 8px;padding:10px 12px;border:1px dashed #e67e00;background:#fff7ea;color:#b35c00;font-weight:700;font-size:15px;line-height:1.6;text-align:center;border-radius:8px;">[사진 2 넣기] 브랜드별 세정제 기준 한눈에 카드</p>
+<div class="photo-preview no-copy">
+<img class="photo-img" src="img/blog08_card_brands.png" alt="브랜드별 세정제 기준 한눈에 카드" loading="lazy">
+<div class="photo-btns"><a class="pbtn" href="img/blog08_card_brands.png" target="_blank" rel="noopener">🔍 크게 보기</a><a class="pbtn" href="img/blog08_card_brands.png" download="blog08_card_brands.png">⬇ 사진 저장</a></div>
+<p class="photo-cap">사진을 길게 눌러 저장하거나 버튼으로 저장한 뒤, 블로그의 [사진 2 넣기] 자리에 올려 주세요. (복사할 때 이 미리보기는 빠져요)</p>
+</div>
+</div>
+<h2 style="font-size:19px;font-weight:700;color:#111111;margin-top:28px;margin-bottom:10px;line-height:1.45;">03 · 전자동 커피머신 디스케일링 6단계</h2>
+<p style="font-size:15px;color:#222222;line-height:1.8;margin:0 0 14px;">버튼 조작은 모델마다 다르지만, 기본 흐름은 비슷해요. 아래는 드롱기 전자동 설명서 기준이에요.</p>
+<ol style="margin:6px 0 14px;padding-left:22px;"><li style="font-size:15px;color:#222222;line-height:1.78;margin:0 0 5px;">머신 전원을 켜고 준비 상태를 확인한 뒤 찌꺼기통과 물받이를 비워요.</li><li style="font-size:15px;color:#222222;line-height:1.78;margin:0 0 5px;">물통을 완전히 비우고, 연수 필터가 장착돼 있으면 떼어내요.</li><li style="font-size:15px;color:#222222;line-height:1.78;margin:0 0 5px;">전용 제거제를 물통 <strong style="font-weight:700;color:#111111;">A선(약 100ml)</strong>까지 붓고, 물을 <strong style="font-weight:700;color:#111111;">B선</strong>까지 채워 희석해요.</li><li style="font-size:15px;color:#222222;line-height:1.78;margin:0 0 5px;">추출구·우유 거품기 아래에 <strong style="font-weight:700;color:#111111;">1.5~1.8L 이상</strong> 받을 용기를 놓아요.</li><li style="font-size:15px;color:#222222;line-height:1.78;margin:0 0 5px;">디스케일링 프로그램을 시작해요. 약 <strong style="font-weight:700;color:#111111;">25~30분</strong> 동안 배출과 정지가 반복되며, 중간에 멈추는 건 정상이에요.</li><li style="font-size:15px;color:#222222;line-height:1.78;margin:0 0 5px;">물로 헹굼 과정을 마치고, 첫 추출 커피는 버린 뒤 물통·노즐을 씻어 정리해요.</li></ol>
+<div style="background:#edf8f5;border:1px solid #c5e8e0;border-left:5px solid #0f9d8c;border-radius:12px;padding:14px 16px;margin:16px 0 20px;">
+<p style="font-size:16px;font-weight:700;color:#0b6a5f;line-height:1.5;margin:0 0 8px;">💡 알아두면 좋은 꿀팁</p>
+<ul style="margin:0;padding-left:18px;">
+<li style="font-size:15px;color:#222222;line-height:1.78;margin:0 0 5px;">캡슐 머신은 물통·캡슐 홀더·물받이를 매일 헹구고, 우유 거품을 냈다면 노즐을 바로 물로 헹구세요.</li>
+<li style="font-size:15px;color:#222222;line-height:1.78;margin:0 0 5px;">반자동 머신은 포터필터·고무 개스킷·스팀 노즐에 커피 기름이 남지 않게 사용 후 바로 헹구면 석회·곰팡이를 줄일 수 있어요.</li>
+<li style="font-size:15px;color:#222222;line-height:1.78;margin:0 0 5px;">같은 물통이라도 매일 새 물을 쓰고, 물통에 물을 오래 방치하지 마세요.</li>
+</ul>
+</div>
+<div class="photo-slot">
+<p style="margin:0 0 8px;padding:10px 12px;border:1px dashed #e67e00;background:#fff7ea;color:#b35c00;font-weight:700;font-size:15px;line-height:1.6;text-align:center;border-radius:8px;">[사진 3 넣기] 커피머신 석회 제거 6단계 카드</p>
+<div class="photo-preview no-copy">
+<img class="photo-img" src="img/blog08_card_steps.png" alt="커피머신 석회 제거 6단계 카드" loading="lazy">
+<div class="photo-btns"><a class="pbtn" href="img/blog08_card_steps.png" target="_blank" rel="noopener">🔍 크게 보기</a><a class="pbtn" href="img/blog08_card_steps.png" download="blog08_card_steps.png">⬇ 사진 저장</a></div>
+<p class="photo-cap">사진을 길게 눌러 저장하거나 버튼으로 저장한 뒤, 블로그의 [사진 3 넣기] 자리에 올려 주세요. (복사할 때 이 미리보기는 빠져요)</p>
+</div>
+</div>
+<h2 style="font-size:19px;font-weight:700;color:#111111;margin-top:28px;margin-bottom:10px;line-height:1.45;">04 · ❓ 자주 묻는 질문 Q&amp;A</h2>
+<p style="font-size:15px;font-weight:700;color:#111111;line-height:1.7;margin:16px 0 2px;">Q. 커피머신에 구연산을 넣어도 되나요?</p>
+<p style="font-size:15px;color:#222222;line-height:1.78;margin:0 0 10px;">A. 제조사마다 답이 달라요. 필립스 전자동은 전용 석회질 제거제만 쓰라고 하고 식초 등 산성 제거제를 금지해요. 드롱기는 식초·레몬즙(구연산)이 부식과 잔여 맛을 남길 수 있다고 안내해요. 제니퍼룸 전자동처럼 구연산을 공식 안내하는 모델도 있으니 내 모델 설명서를 먼저 확인하세요.</p>
+<p style="font-size:15px;font-weight:700;color:#111111;line-height:1.7;margin:16px 0 2px;">Q. 알림이 없는데 주기를 어떻게 아나요?</p>
+<p style="font-size:15px;color:#222222;line-height:1.78;margin:0 0 10px;">A. 모델별 기준이 달라요. 네스프레소는 주 40잔 기준 6개월, 돌체구스토 지니오 S는 최소 12개월, 드롱기 반자동은 커피 200잔마다 등이에요. 알림이 있는 모델은 알림이 우선이에요.</p>
+<p style="font-size:15px;font-weight:700;color:#111111;line-height:1.7;margin:16px 0 2px;">Q. 석회 제거를 안 하면 어떻게 되나요?</p>
+<p style="font-size:15px;color:#222222;line-height:1.78;margin:0 0 10px;">A. 추출이 느려지고 맛이 떨어지며 머신 고장으로 이어질 수 있어요. 일부 제조사는 석회 제거를 하지 않으면 보증이 무효가 된다고 안내해요.</p>
+<p style="font-size:15px;font-weight:700;color:#111111;line-height:1.7;margin:16px 0 2px;">Q. "모든 머신용" 범용 세정제를 써도 되나요?</p>
+<p style="font-size:15px;color:#222222;line-height:1.78;margin:0 0 10px;">A. 제조사가 지정 제품을 명시한 경우에는 그 제품명과 맞는지 확인하는 게 안전해요. 보증 기간 중에는 제조사 지정 제품을 쓰세요.</p>
+<div style="background:#f0f8f2;border:1px solid #c6e5d0;border-left:5px solid #15803d;border-radius:12px;padding:14px 16px;margin:16px 0 20px;">
+<p style="font-size:16px;font-weight:700;color:#0f5c2d;line-height:1.5;margin:0 0 8px;">✅ 구매·관리 전 최종 체크</p>
+<ul style="margin:0;padding-left:18px;">
+<li style="font-size:15px;color:#222222;line-height:1.78;margin:0 0 5px;">☑ 내 머신 모델명과 설명서의 <strong style="font-weight:700;color:#111111;">세정제 종류</strong> 확인</li>
+<li style="font-size:15px;color:#222222;line-height:1.78;margin:0 0 5px;">☑ 알림이 있으면 <strong style="font-weight:700;color:#111111;">알림 우선</strong>, 없으면 설명서 주기</li>
+<li style="font-size:15px;color:#222222;line-height:1.78;margin:0 0 5px;">☑ 전용 제거제는 <strong style="font-weight:700;color:#111111;">지정 모델명</strong>과 일치 확인(범용·임의 제품 주의)</li>
+<li style="font-size:15px;color:#222222;line-height:1.78;margin:0 0 5px;">☑ 물통·노즐은 매일~매주, 디스케일링은 주기대로</li>
+<li style="font-size:15px;color:#222222;line-height:1.78;margin:0 0 5px;">☑ 디스케일링 후 <strong style="font-weight:700;color:#111111;">헹굼과 첫 컵 버리기</strong>까지</li>
+<li style="font-size:15px;color:#222222;line-height:1.78;margin:0 0 5px;">☑ 보증 기간 중엔 제조사 지정 제품 사용</li>
+</ul>
+</div>
+<p style="font-size:15px;color:#222222;line-height:1.8;margin:0 0 14px;">아래 자리는 발행할 때 제휴 링크로 바꿔 넣는 곳이에요.</p>
+<p style="margin:14px 0;padding:11px 14px;border:1px dashed #e67e00;background:#fff7ea;color:#b35c00;font-weight:700;font-size:15px;line-height:1.6;text-align:center;border-radius:8px;">[쿠팡/네이버 쇼핑 커넥트 링크 넣기 — 필립스 석회질 제거제 CA6700]</p>
+<p style="margin:14px 0;padding:11px 14px;border:1px dashed #e67e00;background:#fff7ea;color:#b35c00;font-weight:700;font-size:15px;line-height:1.6;text-align:center;border-radius:8px;">[쿠팡/네이버 쇼핑 커넥트 링크 넣기 — 드롱기 디스케일러]</p>
+<p style="margin:14px 0;padding:11px 14px;border:1px dashed #e67e00;background:#fff7ea;color:#b35c00;font-weight:700;font-size:15px;line-height:1.6;text-align:center;border-radius:8px;">[쿠팡/네이버 쇼핑 커넥트 링크 넣기 — 네스프레소 디스케일링 키트]</p>
+<p style="margin:14px 0;padding:11px 14px;border:1px dashed #e67e00;background:#fff7ea;color:#b35c00;font-weight:700;font-size:15px;line-height:1.6;text-align:center;border-radius:8px;">[쿠팡/네이버 쇼핑 커넥트 링크 넣기 — 커피머신 전용 구연산 세정제(구연산 허용 모델용)]</p>
+<p style="font-size:13px;color:#666666;line-height:1.65;margin:0 0 16px;">※ 기준 확인일: 2026년 12월 30일. 모델별 설명서와 판매 페이지에서 최종 확인하세요.</p>
+<p style="font-size:15px;color:#222222;line-height:1.8;margin:0 0 14px;">이어서 읽으면 좋은 글: 다음 글에서는 전기포트 구연산 세척 비율과 커피머신과의 차이를 다뤄요.</p>
+<p style="font-size:14px;color:#1a73e8;font-weight:600;line-height:1.9;margin:22px 0 0;">#커피머신석회제거 #커피머신청소 #커피머신물때 #커피머신구연산 #디스케일링 #드롱기석회제거 #필립스커피머신 #네스프레소석회제거 #돌체구스토세척 #전자동커피머신 #캡슐커피머신 #커피머신관리 #디스케일러 #주방가전관리</p>
+    </div>
+  </section>
   <section class="post" id="p01">
     <div class="post-head">
       <span class="num">01</span>
@@ -101,12 +866,12 @@
     </div>
 
     <div class="note">
-      <h3>📷 사진 자리 (로컬 파일 — 사진은 붙여넣기로 안 들어가요)</h3>
+      <h3>📷 사진 자리 (미리보기에서 길게 눌러 저장 → 그 자리에 올리기)</h3>
       <ul>
       <li><b>[사진 1 넣기]</b> ← <code>downloads/brita_filter_3p.jpg</code></li>
       <li><b>[사진 2 넣기]</b> ← <code>downloads/brita_filter_lifestyle.jpg</code> <i>(연출 이미지 — 캡션에 꼭 적기)</i></li>
       </ul>
-      <p style="margin:4px 0 0;">본문의 <b>[사진 N 넣기]</b> 자리를 지우고, 그 자리에 사진을 올려 주세요. 자막 버전(<code>*_feed.jpg</code>)은 쓰지 않아요.</p>
+      <p style="margin:4px 0 0;">본문의 <b>[사진 N 넣기]</b> 자리를 지우고, 그 자리에 사진을 올려 주세요. 사진 미리보기와 저장 버튼은 <b>복사할 때 자동으로 빠져요</b>.</p>
       <h3>🧾 대가성 문구 현황</h3>
       <p style="margin:0;">본문 맨 첫 줄에 <b>쿠팡 파트너스 1줄</b>, 바로 다음 줄에 <b>네이버 쇼핑 커넥트 1줄</b>이 모두 <b>주황색·굵게·15px</b>로 들어 있어요. 본문 끝에는 <b>쿠팡 링크</b>와 <b>네이버 쇼핑 커넥트 링크</b>가 둘 다 들어 있어요. ✅</p><p style="margin:6px 0 0;">네이버 링크: <code>https://naver.me/5Z1Z2b75</code> 휴대폰에서 열었을 때 상품명·옵션이 브리타 막스트라 프로 3p가 맞는지 한 번 더 확인해 주세요(자동 확인으로는 상품명이 안 잡혔어요).</p>
       <h3>🏷 카테고리 · 제목</h3>
@@ -126,18 +891,32 @@
 
     <p class="article-label">↓ 복사될 본문 (자동이 안 되면 여기를 길게 눌러 전체 선택 → 복사)</p>
     <div class="article" id="article-p01" data-title1="브리타 정수기 필터 막스트라 프로 퍼포먼스 3p — 교체 주기 150L·호환·가격 정리" data-title2="정수기 필터 갈 때 된 분께, 브리타 막스트라 프로 퍼포먼스 3개입 스펙 비교">
-<p style="color:#e67e00;font-weight:700;font-size:15px;line-height:1.7;margin:0 0 16px;">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받고 있습니다.</p>
-<p style="color:#e67e00;font-weight:700;font-size:15px;line-height:1.7;margin:0 0 16px;">이 포스팅은 네이버 쇼핑 커넥트 활동의 일환으로, 판매 발생 시 수수료를 제공받습니다.</p>
-<p style="font-size:15px;color:#222222;line-height:1.75;margin:0 0 14px;">정수기 필터는 언제 갈았는지 깜빡하기 쉬운 소모품이죠. 브리타 공식 안내와 판매 페이지 스펙을 정리한 구매 가이드입니다.</p>
-<p style="margin:18px 0;padding:10px 12px;border:1px dashed #e67e00;background:#fff7ea;color:#b35c00;font-weight:700;font-size:15px;line-height:1.6;text-align:center;">[사진 1 넣기] 브리타 막스트라 프로 퓨어 퍼포먼스 3개입 구성</p>
-<h2 style="font-size:19px;font-weight:700;color:#111111;margin-top:24px;margin-bottom:8px;line-height:1.45;">1. 브리타 막스트라 프로, 어떤 필터인가요?</h2>
-<p style="font-size:15px;color:#222222;line-height:1.75;margin:0 0 14px;">브리타 코리아 공식 안내 기준, 기존 막스트라 플러스를 업그레이드한 4단계 필터입니다. 기존 MAXTRA+ 대비 4배 강력해진 필터링 효과를 내세웁니다.</p>
-<ul style="margin:6px 0 14px;padding-left:20px;"><li style="font-size:15px;color:#222222;line-height:1.75;margin:0 0 4px;">30마이크로미터(0.03mm) 초미세입자 여과</li><li style="font-size:15px;color:#222222;line-height:1.75;margin:0 0 4px;">잔류염소·냄새, 석회질, 구리·납 등 중금속과 불순물 감소</li><li style="font-size:15px;color:#222222;line-height:1.75;margin:0 0 4px;">BPA Free, 필터 플라스틱 50%는 ISCC 인증 바이오 소재</li><li style="font-size:15px;color:#222222;line-height:1.75;margin:0 0 4px;">모든 브리타 정수기와 호환되는 막스트라 프로 카트리지</li></ul>
-<p style="font-size:15px;color:#222222;line-height:1.75;margin:0 0 14px;">교체 주기도 공식 FAQ에 나와 있습니다. 1개당 150L, 4인 가구가 하루 5.35L를 마신다고 가정하면 약 4주(28일)마다 교체를 권장합니다. 물을 적게 쓰면 1~2달도 가능하지만 2개월을 넘긴 사용은 권장하지 않습니다.</p>
-<p style="margin:18px 0;padding:10px 12px;border:1px dashed #e67e00;background:#fff7ea;color:#b35c00;font-weight:700;font-size:15px;line-height:1.6;text-align:center;">[사진 2 넣기] 주방에서 사용하는 모습(연출 이미지)</p>
-<h2 style="font-size:19px;font-weight:700;color:#111111;margin-top:24px;margin-bottom:8px;line-height:1.45;">2. 생수·렌탈과 비용은 어떻게 다를까요?</h2>
-<p style="font-size:15px;color:#222222;line-height:1.75;margin:0 0 14px;">아래 표의 금액은 계산 예시입니다. 실제 가격과 사용량에 따라 달라질 수 있습니다.</p>
-<table style="border-collapse:collapse;width:100%;border:1px solid #dddddd;margin:12px 0 18px;font-size:14px;color:#222222;">
+<p style="color:#ea580c;font-weight:700;font-size:15px;line-height:1.7;margin:0 0 6px;">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받고 있습니다.</p>
+<p style="color:#ea580c;font-weight:700;font-size:15px;line-height:1.7;margin:0 0 6px;">이 포스팅은 네이버 쇼핑 커넥트 활동의 일환으로, 판매 발생 시 수수료를 제공받습니다.</p>
+<p style="font-size:15px;color:#222222;line-height:1.8;margin:0 0 14px;">정수기 필터는 언제 갈았는지 깜빡하기 쉬운 소모품이죠. 브리타 공식 안내와 판매 페이지 스펙을 정리한 구매 가이드입니다.</p>
+<div class="photo-slot">
+<p style="margin:0 0 8px;padding:10px 12px;border:1px dashed #e67e00;background:#fff7ea;color:#b35c00;font-weight:700;font-size:15px;line-height:1.6;text-align:center;border-radius:8px;">[사진 1 넣기] 브리타 막스트라 프로 퓨어 퍼포먼스 3개입 구성</p>
+<div class="photo-preview no-copy">
+<img class="photo-img" src="img/brita_filter_3p.jpg" alt="브리타 막스트라 프로 퓨어 퍼포먼스 3개입 구성" loading="lazy">
+<div class="photo-btns"><a class="pbtn" href="img/brita_filter_3p.jpg" target="_blank" rel="noopener">🔍 크게 보기</a><a class="pbtn" href="img/brita_filter_3p.jpg" download="brita_filter_3p.jpg">⬇ 사진 저장</a></div>
+<p class="photo-cap">사진을 길게 눌러 저장하거나 버튼으로 저장한 뒤, 블로그의 [사진 1 넣기] 자리에 올려 주세요. (복사할 때 이 미리보기는 빠져요)</p>
+</div>
+</div>
+<h2 style="font-size:19px;font-weight:700;color:#111111;margin-top:28px;margin-bottom:10px;line-height:1.45;">1. 브리타 막스트라 프로, 어떤 필터인가요?</h2>
+<p style="font-size:15px;color:#222222;line-height:1.8;margin:0 0 14px;">브리타 코리아 공식 안내 기준, 기존 막스트라 플러스를 업그레이드한 4단계 필터입니다. 기존 MAXTRA+ 대비 4배 강력해진 필터링 효과를 내세웁니다.</p>
+<ul style="margin:6px 0 14px;padding-left:20px;"><li style="font-size:15px;color:#222222;line-height:1.78;margin:0 0 5px;">30마이크로미터(0.03mm) 초미세입자 여과</li><li style="font-size:15px;color:#222222;line-height:1.78;margin:0 0 5px;">잔류염소·냄새, 석회질, 구리·납 등 중금속과 불순물 감소</li><li style="font-size:15px;color:#222222;line-height:1.78;margin:0 0 5px;">BPA Free, 필터 플라스틱 50%는 ISCC 인증 바이오 소재</li><li style="font-size:15px;color:#222222;line-height:1.78;margin:0 0 5px;">모든 브리타 정수기와 호환되는 막스트라 프로 카트리지</li></ul>
+<p style="font-size:15px;color:#222222;line-height:1.8;margin:0 0 14px;">교체 주기도 공식 FAQ에 나와 있습니다. 1개당 150L, 4인 가구가 하루 5.35L를 마신다고 가정하면 약 4주(28일)마다 교체를 권장합니다. 물을 적게 쓰면 1~2달도 가능하지만 2개월을 넘긴 사용은 권장하지 않습니다.</p>
+<div class="photo-slot">
+<p style="margin:0 0 8px;padding:10px 12px;border:1px dashed #e67e00;background:#fff7ea;color:#b35c00;font-weight:700;font-size:15px;line-height:1.6;text-align:center;border-radius:8px;">[사진 2 넣기] 주방에서 사용하는 모습(연출 이미지)</p>
+<div class="photo-preview no-copy">
+<img class="photo-img" src="img/brita_filter_lifestyle.jpg" alt="주방에서 사용하는 모습(연출 이미지)" loading="lazy">
+<div class="photo-btns"><a class="pbtn" href="img/brita_filter_lifestyle.jpg" target="_blank" rel="noopener">🔍 크게 보기</a><a class="pbtn" href="img/brita_filter_lifestyle.jpg" download="brita_filter_lifestyle.jpg">⬇ 사진 저장</a></div>
+<p class="photo-cap">사진을 길게 눌러 저장하거나 버튼으로 저장한 뒤, 블로그의 [사진 2 넣기] 자리에 올려 주세요. (복사할 때 이 미리보기는 빠져요)</p>
+</div>
+</div>
+<h2 style="font-size:19px;font-weight:700;color:#111111;margin-top:28px;margin-bottom:10px;line-height:1.45;">2. 생수·렌탈과 비용은 어떻게 다를까요?</h2>
+<p style="font-size:15px;color:#222222;line-height:1.8;margin:0 0 14px;">아래 표의 금액은 계산 예시입니다. 실제 가격과 사용량에 따라 달라질 수 있습니다.</p>
+<table style="border-collapse:collapse;width:100%;border:1px solid #dddddd;margin:14px 0 20px;font-size:14px;color:#222222;">
 <thead>
 <tr>
 <th style="border:1px solid #dddddd;background:#f5f5f5;padding:8px 6px;font-size:14px;font-weight:700;color:#111111;line-height:1.5;text-align:left;vertical-align:top;">항목</th>
@@ -173,27 +952,27 @@
 </tr>
 </tbody>
 </table>
-<p style="font-size:15px;color:#222222;line-height:1.75;margin:0 0 14px;">3개입이면 4인 가구 기준 약 12주(3개월)분입니다. 1~2인 가구는 교체 주기가 조금 달라질 수 있습니다. 설치·방문 관리가 필요 없다는 점이 장점이고, 교체·세척을 직접 해야 한다는 점이 단점입니다.</p>
-<h2 style="font-size:19px;font-weight:700;color:#111111;margin-top:24px;margin-bottom:8px;line-height:1.45;">3. 추천 대상 / 비추천 대상</h2>
+<p style="font-size:15px;color:#222222;line-height:1.8;margin:0 0 14px;">3개입이면 4인 가구 기준 약 12주(3개월)분입니다. 1~2인 가구는 교체 주기가 조금 달라질 수 있습니다. 설치·방문 관리가 필요 없다는 점이 장점이고, 교체·세척을 직접 해야 한다는 점이 단점입니다.</p>
+<h2 style="font-size:19px;font-weight:700;color:#111111;margin-top:28px;margin-bottom:10px;line-height:1.45;">3. 추천 대상 / 비추천 대상</h2>
 <p style="font-size:16px;font-weight:700;color:#0e7a3d;line-height:1.6;margin:18px 0 4px;">✔ 추천</p>
-<ul style="margin:6px 0 14px;padding-left:20px;"><li style="font-size:15px;color:#222222;line-height:1.75;margin:0 0 4px;">브리타 정수기(주전자형)를 이미 쓰는 분</li><li style="font-size:15px;color:#222222;line-height:1.75;margin:0 0 4px;">생수병 사고 버리는 게 번거로운 1~2인 가구</li><li style="font-size:15px;color:#222222;line-height:1.75;margin:0 0 4px;">필터 교체 시기를 미리 챙기고 싶은 분</li></ul>
+<ul style="margin:6px 0 14px;padding-left:20px;"><li style="font-size:15px;color:#222222;line-height:1.78;margin:0 0 5px;">브리타 정수기(주전자형)를 이미 쓰는 분</li><li style="font-size:15px;color:#222222;line-height:1.78;margin:0 0 5px;">생수병 사고 버리는 게 번거로운 1~2인 가구</li><li style="font-size:15px;color:#222222;line-height:1.78;margin:0 0 5px;">필터 교체 시기를 미리 챙기고 싶은 분</li></ul>
 <p style="font-size:16px;font-weight:700;color:#c0392b;line-height:1.6;margin:18px 0 4px;">✖ 비추천</p>
-<ul style="margin:6px 0 14px;padding-left:20px;"><li style="font-size:15px;color:#222222;line-height:1.75;margin:0 0 4px;">다른 브랜드 정수기를 쓰는 분 (브리타 정수기 전용 호환)</li><li style="font-size:15px;color:#222222;line-height:1.75;margin:0 0 4px;">필터 교체·세척을 직접 하기 싫은 분 (렌탈이 더 편할 수 있음)</li><li style="font-size:15px;color:#222222;line-height:1.75;margin:0 0 4px;">물을 아주 많이 마셔 150L를 빨리 채우는 가구</li></ul>
-<h2 style="font-size:19px;font-weight:700;color:#111111;margin-top:24px;margin-bottom:8px;line-height:1.45;">4. 구매 전 체크 포인트</h2>
-<ol style="margin:6px 0 14px;padding-left:22px;"><li style="font-size:15px;color:#222222;line-height:1.75;margin:0 0 4px;">정수기 용기 확인: 모든 브리타 정수기와 호환되지만 타사 정수기에는 맞지 않습니다.</li><li style="font-size:15px;color:#222222;line-height:1.75;margin:0 0 4px;">교체 알림: 뚜껑 메모는 4주 기준, 스마트라이트는 녹색→노란색→빨간색으로 알려줍니다. 교체 후 리셋해 주세요.</li><li style="font-size:15px;color:#222222;line-height:1.75;margin:0 0 4px;">첫 사용 전: 물 반 담긴 통에 필터를 넣고 흔들어 기포를 뺀 뒤 끼우고, 최초 2회 정수 물은 버립니다.</li><li style="font-size:15px;color:#222222;line-height:1.75;margin:0 0 4px;">구성과 단가: 3개입 외 낱개 옵션도 있으니 1개당 가격을 비교해 보세요.</li></ol>
-<h2 style="font-size:19px;font-weight:700;color:#111111;margin-top:24px;margin-bottom:8px;line-height:1.45;">5. 자주 묻는 질문</h2>
-<p style="font-size:15px;font-weight:700;color:#111111;line-height:1.7;margin:14px 0 2px;">Q. 기존 막스트라 플러스 정수기에도 맞나요?</p>
-<p style="font-size:15px;color:#222222;line-height:1.75;margin:0 0 10px;">A. 네. 브리타 공식 안내상 막스트라 프로는 모든 브리타 정수기와 호환됩니다.</p>
-<p style="font-size:15px;font-weight:700;color:#111111;line-height:1.7;margin:14px 0 2px;">Q. 한 개로 얼마나 쓸 수 있나요?</p>
-<p style="font-size:15px;color:#222222;line-height:1.75;margin:0 0 10px;">A. 공식 기준 150L, 4인 하루 5.35L 사용 시 약 4주입니다. 물 사용이 적으면 1~2달 쓸 수 있지만 2개월 이상은 권장하지 않습니다.</p>
-<p style="font-size:15px;font-weight:700;color:#111111;line-height:1.7;margin:14px 0 2px;">Q. 3개입이면 몇 개월분인가요?</p>
-<p style="font-size:15px;color:#222222;line-height:1.75;margin:0 0 10px;">A. 4인 가구 기준 약 3개월(12주)분이며, 사용량에 따라 다를 수 있습니다.</p>
+<ul style="margin:6px 0 14px;padding-left:20px;"><li style="font-size:15px;color:#222222;line-height:1.78;margin:0 0 5px;">다른 브랜드 정수기를 쓰는 분 (브리타 정수기 전용 호환)</li><li style="font-size:15px;color:#222222;line-height:1.78;margin:0 0 5px;">필터 교체·세척을 직접 하기 싫은 분 (렌탈이 더 편할 수 있음)</li><li style="font-size:15px;color:#222222;line-height:1.78;margin:0 0 5px;">물을 아주 많이 마셔 150L를 빨리 채우는 가구</li></ul>
+<h2 style="font-size:19px;font-weight:700;color:#111111;margin-top:28px;margin-bottom:10px;line-height:1.45;">4. 구매 전 체크 포인트</h2>
+<ol style="margin:6px 0 14px;padding-left:22px;"><li style="font-size:15px;color:#222222;line-height:1.78;margin:0 0 5px;">정수기 용기 확인: 모든 브리타 정수기와 호환되지만 타사 정수기에는 맞지 않습니다.</li><li style="font-size:15px;color:#222222;line-height:1.78;margin:0 0 5px;">교체 알림: 뚜껑 메모는 4주 기준, 스마트라이트는 녹색→노란색→빨간색으로 알려줍니다. 교체 후 리셋해 주세요.</li><li style="font-size:15px;color:#222222;line-height:1.78;margin:0 0 5px;">첫 사용 전: 물 반 담긴 통에 필터를 넣고 흔들어 기포를 뺀 뒤 끼우고, 최초 2회 정수 물은 버립니다.</li><li style="font-size:15px;color:#222222;line-height:1.78;margin:0 0 5px;">구성과 단가: 3개입 외 낱개 옵션도 있으니 1개당 가격을 비교해 보세요.</li></ol>
+<h2 style="font-size:19px;font-weight:700;color:#111111;margin-top:28px;margin-bottom:10px;line-height:1.45;">5. 자주 묻는 질문</h2>
+<p style="font-size:15px;font-weight:700;color:#111111;line-height:1.7;margin:16px 0 2px;">Q. 기존 막스트라 플러스 정수기에도 맞나요?</p>
+<p style="font-size:15px;color:#222222;line-height:1.78;margin:0 0 10px;">A. 네. 브리타 공식 안내상 막스트라 프로는 모든 브리타 정수기와 호환됩니다.</p>
+<p style="font-size:15px;font-weight:700;color:#111111;line-height:1.7;margin:16px 0 2px;">Q. 한 개로 얼마나 쓸 수 있나요?</p>
+<p style="font-size:15px;color:#222222;line-height:1.78;margin:0 0 10px;">A. 공식 기준 150L, 4인 하루 5.35L 사용 시 약 4주입니다. 물 사용이 적으면 1~2달 쓸 수 있지만 2개월 이상은 권장하지 않습니다.</p>
+<p style="font-size:15px;font-weight:700;color:#111111;line-height:1.7;margin:16px 0 2px;">Q. 3개입이면 몇 개월분인가요?</p>
+<p style="font-size:15px;color:#222222;line-height:1.78;margin:0 0 10px;">A. 4인 가구 기준 약 3개월(12주)분이며, 사용량에 따라 다를 수 있습니다.</p>
 <p style="margin:22px 0 4px;font-size:15px;line-height:1.6;font-weight:700;color:#111111;"><a href="https://link.coupang.com/a/jDf37qRDem" style="color:#1a73e8;font-weight:700;text-decoration:underline;">👉 브리타 막스트라 프로 퓨어 퍼포먼스 3개입 확인하기</a></p>
 <p style="margin:0 0 8px;font-size:15px;line-height:1.6;word-break:break-all;"><a href="https://link.coupang.com/a/jDf37qRDem" style="color:#1a73e8;text-decoration:underline;">https://link.coupang.com/a/jDf37qRDem</a></p>
 <p style="margin:22px 0 4px;font-size:15px;line-height:1.6;font-weight:700;color:#111111;"><a href="https://naver.me/5Z1Z2b75" style="color:#1a73e8;font-weight:700;text-decoration:underline;">👉 네이버에서 가격·혜택 확인하기 (쇼핑 커넥트)</a></p>
 <p style="margin:0 0 8px;font-size:15px;line-height:1.6;word-break:break-all;"><a href="https://naver.me/5Z1Z2b75" style="color:#1a73e8;text-decoration:underline;">https://naver.me/5Z1Z2b75</a></p>
 <p style="font-size:13px;color:#666666;line-height:1.65;margin:0 0 16px;">※ 위 가격은 2026년 12월 20일 판매 페이지 기준이며, 쿠폰과 옵션, 재고에 따라 달라질 수 있습니다.</p>
-<p style="font-size:14px;color:#1a73e8;font-weight:600;line-height:1.9;margin:20px 0 0;">#브리타정수기필터 #브리타필터 #막스트라프로 #정수기필터 #퓨어퍼포먼스 #브리타 #정수기필터교체 #주방살림 #살림템 #생활용품추천</p>
+<p style="font-size:14px;color:#1a73e8;font-weight:600;line-height:1.9;margin:22px 0 0;">#브리타정수기필터 #브리타필터 #막스트라프로 #정수기필터 #퓨어퍼포먼스 #브리타 #정수기필터교체 #주방살림 #살림템 #생활용품추천</p>
     </div>
   </section>
   <section class="post" id="p02">
@@ -203,12 +982,12 @@
     </div>
 
     <div class="note">
-      <h3>📷 사진 자리 (로컬 파일 — 사진은 붙여넣기로 안 들어가요)</h3>
+      <h3>📷 사진 자리 (미리보기에서 길게 눌러 저장 → 그 자리에 올리기)</h3>
       <ul>
       <li><b>[사진 1 넣기]</b> ← <code>downloads/philips_egg_cooker.jpg</code></li>
       <li><b>[사진 2 넣기]</b> ← <code>downloads/philips_egg_cooker_lifestyle.jpg</code> <i>(연출 이미지 — 캡션에 꼭 적기)</i></li>
       </ul>
-      <p style="margin:4px 0 0;">본문의 <b>[사진 N 넣기]</b> 자리를 지우고, 그 자리에 사진을 올려 주세요. 자막 버전(<code>*_feed.jpg</code>)은 쓰지 않아요.</p>
+      <p style="margin:4px 0 0;">본문의 <b>[사진 N 넣기]</b> 자리를 지우고, 그 자리에 사진을 올려 주세요. 사진 미리보기와 저장 버튼은 <b>복사할 때 자동으로 빠져요</b>.</p>
       <h3>🧾 대가성 문구 현황</h3>
       <p style="margin:0;">본문 맨 첫 줄에 <b>쿠팡 파트너스 1줄</b>, 바로 다음 줄에 <b>네이버 쇼핑 커넥트 1줄</b>이 모두 <b>주황색·굵게·15px</b>로 들어 있어요. 본문 끝에는 <b>쿠팡 링크</b>와 <b>네이버 쇼핑 커넥트 링크</b>가 둘 다 들어 있어요. ✅</p><p style="margin:6px 0 0;">네이버 링크: <code>https://naver.me/F3E4nXhe</code></p>
       <h3>🏷 카테고리 · 제목</h3>
@@ -228,17 +1007,31 @@
 
     <p class="article-label">↓ 복사될 본문 (자동이 안 되면 여기를 길게 눌러 전체 선택 → 복사)</p>
     <div class="article" id="article-p02" data-title1="필립스 3000시리즈 에그 쿠커 HD9137/90 — 6개 한 번에, 스펙·구성·아쉬운 점 정리" data-title2="계란찜기 고르기 전 비교: 필립스 3000 에그 쿠커 vs 냄비에 삶기">
-<p style="color:#e67e00;font-weight:700;font-size:15px;line-height:1.7;margin:0 0 16px;">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받고 있습니다.</p>
-<p style="color:#e67e00;font-weight:700;font-size:15px;line-height:1.7;margin:0 0 16px;">이 포스팅은 네이버 쇼핑 커넥트 활동의 일환으로, 판매 발생 시 수수료를 제공받습니다.</p>
-<p style="font-size:15px;color:#222222;line-height:1.75;margin:0 0 14px;">아침에 삶은 달걀 하나 챙기려면 냄비 꺼내고 물 양 맞추고 시간 재는 게 귀찮죠. 필립스 공식 스펙과 판매 정보를 정리한 구매 가이드입니다.</p>
-<p style="margin:18px 0;padding:10px 12px;border:1px dashed #e67e00;background:#fff7ea;color:#b35c00;font-weight:700;font-size:15px;line-height:1.6;text-align:center;">[사진 1 넣기] 필립스 3000시리즈 에그 쿠커 HD9137/90</p>
-<h2 style="font-size:19px;font-weight:700;color:#111111;margin-top:24px;margin-bottom:8px;line-height:1.45;">1. 필립스 에그 쿠커 3000, 무엇이 들어 있나요?</h2>
-<p style="font-size:15px;color:#222222;line-height:1.75;margin:0 0 14px;">모델명은 HD9137/90이고, 한 번에 일반 달걀은 최대 6개, 수란은 최대 3개를 만들 수 있습니다.</p>
-<ul style="margin:6px 0 14px;padding-left:20px;"><li style="font-size:15px;color:#222222;line-height:1.75;margin:0 0 4px;">소비전력 400W, 220~240V / 다이얼 1단</li><li style="font-size:15px;color:#222222;line-height:1.75;margin:0 0 4px;">반숙·완숙 물눈금 계량컵, 달걀 구멍 뚫는 핀(계량컵 보관)</li><li style="font-size:15px;color:#222222;line-height:1.75;margin:0 0 4px;">수란 트레이 기본 포함</li><li style="font-size:15px;color:#222222;line-height:1.75;margin:0 0 4px;">완료 알림음, 작동 램프, 과열 방지</li><li style="font-size:15px;color:#222222;line-height:1.75;margin:0 0 4px;">달걀·수란 트레이 분리·식기세척기 세척 가능</li><li style="font-size:15px;color:#222222;line-height:1.75;margin:0 0 4px;">본체 18.5 × 14 × 13.4cm, 0.56kg / 중국 제조, 2년 무상 보증</li></ul>
-<p style="font-size:15px;color:#222222;line-height:1.75;margin:0 0 14px;">필립스 공식 자료에는 인덕션 대비 최대 70% 에너지 절약으로 표기돼 있습니다. 제조사 비교 조건 수치이고, 실제 사용량은 달걀 개수와 익힘 정도에 따라 다릅니다.</p>
-<p style="margin:18px 0;padding:10px 12px;border:1px dashed #e67e00;background:#fff7ea;color:#b35c00;font-weight:700;font-size:15px;line-height:1.6;text-align:center;">[사진 2 넣기] 주방에서 사용하는 모습(연출 이미지)</p>
-<h2 style="font-size:19px;font-weight:700;color:#111111;margin-top:24px;margin-bottom:8px;line-height:1.45;">2. 에그 쿠커 vs 냄비에 삶기</h2>
-<table style="border-collapse:collapse;width:100%;border:1px solid #dddddd;margin:12px 0 18px;font-size:14px;color:#222222;">
+<p style="color:#ea580c;font-weight:700;font-size:15px;line-height:1.7;margin:0 0 6px;">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받고 있습니다.</p>
+<p style="color:#ea580c;font-weight:700;font-size:15px;line-height:1.7;margin:0 0 6px;">이 포스팅은 네이버 쇼핑 커넥트 활동의 일환으로, 판매 발생 시 수수료를 제공받습니다.</p>
+<p style="font-size:15px;color:#222222;line-height:1.8;margin:0 0 14px;">아침에 삶은 달걀 하나 챙기려면 냄비 꺼내고 물 양 맞추고 시간 재는 게 귀찮죠. 필립스 공식 스펙과 판매 정보를 정리한 구매 가이드입니다.</p>
+<div class="photo-slot">
+<p style="margin:0 0 8px;padding:10px 12px;border:1px dashed #e67e00;background:#fff7ea;color:#b35c00;font-weight:700;font-size:15px;line-height:1.6;text-align:center;border-radius:8px;">[사진 1 넣기] 필립스 3000시리즈 에그 쿠커 HD9137/90</p>
+<div class="photo-preview no-copy">
+<img class="photo-img" src="img/philips_egg_cooker.jpg" alt="필립스 3000시리즈 에그 쿠커 HD9137/90" loading="lazy">
+<div class="photo-btns"><a class="pbtn" href="img/philips_egg_cooker.jpg" target="_blank" rel="noopener">🔍 크게 보기</a><a class="pbtn" href="img/philips_egg_cooker.jpg" download="philips_egg_cooker.jpg">⬇ 사진 저장</a></div>
+<p class="photo-cap">사진을 길게 눌러 저장하거나 버튼으로 저장한 뒤, 블로그의 [사진 1 넣기] 자리에 올려 주세요. (복사할 때 이 미리보기는 빠져요)</p>
+</div>
+</div>
+<h2 style="font-size:19px;font-weight:700;color:#111111;margin-top:28px;margin-bottom:10px;line-height:1.45;">1. 필립스 에그 쿠커 3000, 무엇이 들어 있나요?</h2>
+<p style="font-size:15px;color:#222222;line-height:1.8;margin:0 0 14px;">모델명은 HD9137/90이고, 한 번에 일반 달걀은 최대 6개, 수란은 최대 3개를 만들 수 있습니다.</p>
+<ul style="margin:6px 0 14px;padding-left:20px;"><li style="font-size:15px;color:#222222;line-height:1.78;margin:0 0 5px;">소비전력 400W, 220~240V / 다이얼 1단</li><li style="font-size:15px;color:#222222;line-height:1.78;margin:0 0 5px;">반숙·완숙 물눈금 계량컵, 달걀 구멍 뚫는 핀(계량컵 보관)</li><li style="font-size:15px;color:#222222;line-height:1.78;margin:0 0 5px;">수란 트레이 기본 포함</li><li style="font-size:15px;color:#222222;line-height:1.78;margin:0 0 5px;">완료 알림음, 작동 램프, 과열 방지</li><li style="font-size:15px;color:#222222;line-height:1.78;margin:0 0 5px;">달걀·수란 트레이 분리·식기세척기 세척 가능</li><li style="font-size:15px;color:#222222;line-height:1.78;margin:0 0 5px;">본체 18.5 × 14 × 13.4cm, 0.56kg / 중국 제조, 2년 무상 보증</li></ul>
+<p style="font-size:15px;color:#222222;line-height:1.8;margin:0 0 14px;">필립스 공식 자료에는 인덕션 대비 최대 70% 에너지 절약으로 표기돼 있습니다. 제조사 비교 조건 수치이고, 실제 사용량은 달걀 개수와 익힘 정도에 따라 다릅니다.</p>
+<div class="photo-slot">
+<p style="margin:0 0 8px;padding:10px 12px;border:1px dashed #e67e00;background:#fff7ea;color:#b35c00;font-weight:700;font-size:15px;line-height:1.6;text-align:center;border-radius:8px;">[사진 2 넣기] 주방에서 사용하는 모습(연출 이미지)</p>
+<div class="photo-preview no-copy">
+<img class="photo-img" src="img/philips_egg_cooker_lifestyle.jpg" alt="주방에서 사용하는 모습(연출 이미지)" loading="lazy">
+<div class="photo-btns"><a class="pbtn" href="img/philips_egg_cooker_lifestyle.jpg" target="_blank" rel="noopener">🔍 크게 보기</a><a class="pbtn" href="img/philips_egg_cooker_lifestyle.jpg" download="philips_egg_cooker_lifestyle.jpg">⬇ 사진 저장</a></div>
+<p class="photo-cap">사진을 길게 눌러 저장하거나 버튼으로 저장한 뒤, 블로그의 [사진 2 넣기] 자리에 올려 주세요. (복사할 때 이 미리보기는 빠져요)</p>
+</div>
+</div>
+<h2 style="font-size:19px;font-weight:700;color:#111111;margin-top:28px;margin-bottom:10px;line-height:1.45;">2. 에그 쿠커 vs 냄비에 삶기</h2>
+<table style="border-collapse:collapse;width:100%;border:1px solid #dddddd;margin:14px 0 20px;font-size:14px;color:#222222;">
 <thead>
 <tr>
 <th style="border:1px solid #dddddd;background:#f5f5f5;padding:8px 6px;font-size:14px;font-weight:700;color:#111111;line-height:1.5;text-align:left;vertical-align:top;">항목</th>
@@ -279,27 +1072,27 @@
 </tr>
 </tbody>
 </table>
-<p style="font-size:15px;color:#222222;line-height:1.75;margin:0 0 14px;">조리 시간을 직접 비교한 수치가 아니라 공식 스펙과 일반적인 사용 방식을 정리한 표입니다. 냄비는 추가 지출이 없고, 에그 쿠커는 물 양을 눈금으로 맞춰 매번 같은 결과를 노리기 편하다는 차이가 있습니다.</p>
-<h2 style="font-size:19px;font-weight:700;color:#111111;margin-top:24px;margin-bottom:8px;line-height:1.45;">3. 추천 대상 / 비추천 대상</h2>
+<p style="font-size:15px;color:#222222;line-height:1.8;margin:0 0 14px;">조리 시간을 직접 비교한 수치가 아니라 공식 스펙과 일반적인 사용 방식을 정리한 표입니다. 냄비는 추가 지출이 없고, 에그 쿠커는 물 양을 눈금으로 맞춰 매번 같은 결과를 노리기 편하다는 차이가 있습니다.</p>
+<h2 style="font-size:19px;font-weight:700;color:#111111;margin-top:28px;margin-bottom:10px;line-height:1.45;">3. 추천 대상 / 비추천 대상</h2>
 <p style="font-size:16px;font-weight:700;color:#0e7a3d;line-height:1.6;margin:18px 0 4px;">✔ 추천</p>
-<ul style="margin:6px 0 14px;padding-left:20px;"><li style="font-size:15px;color:#222222;line-height:1.75;margin:0 0 4px;">아침에 삶은 달걀·반숙 계란을 자주 먹는 분</li><li style="font-size:15px;color:#222222;line-height:1.75;margin:0 0 4px;">수란을 집에서 간단히 만들어 보고 싶은 분</li><li style="font-size:15px;color:#222222;line-height:1.75;margin:0 0 4px;">1~2인 가구라 주방 자리가 좁은 분</li></ul>
+<ul style="margin:6px 0 14px;padding-left:20px;"><li style="font-size:15px;color:#222222;line-height:1.78;margin:0 0 5px;">아침에 삶은 달걀·반숙 계란을 자주 먹는 분</li><li style="font-size:15px;color:#222222;line-height:1.78;margin:0 0 5px;">수란을 집에서 간단히 만들어 보고 싶은 분</li><li style="font-size:15px;color:#222222;line-height:1.78;margin:0 0 5px;">1~2인 가구라 주방 자리가 좁은 분</li></ul>
 <p style="font-size:16px;font-weight:700;color:#c0392b;line-height:1.6;margin:18px 0 4px;">✖ 비추천</p>
-<ul style="margin:6px 0 14px;padding-left:20px;"><li style="font-size:15px;color:#222222;line-height:1.75;margin:0 0 4px;">달걀을 거의 먹지 않는 분</li><li style="font-size:15px;color:#222222;line-height:1.75;margin:0 0 4px;">이미 쓰는 냄비로 충분한 분</li><li style="font-size:15px;color:#222222;line-height:1.75;margin:0 0 4px;">자동으로 꺼지는 제품을 찾는 분 (자동 전원 차단 표기 없음)</li></ul>
-<h2 style="font-size:19px;font-weight:700;color:#111111;margin-top:24px;margin-bottom:8px;line-height:1.45;">4. 구매 전 체크 포인트</h2>
-<ol style="margin:6px 0 14px;padding-left:22px;"><li style="font-size:15px;color:#222222;line-height:1.75;margin:0 0 4px;">자동 전원 차단: 공식 스펙에는 완료 알림음만 있고 자동 전원 차단 표기는 없습니다. 알림음이 울리면 직접 다이얼을 돌려 꺼 주세요.</li><li style="font-size:15px;color:#222222;line-height:1.75;margin:0 0 4px;">달걀 구멍 뚫기: 터짐 방지를 위해 계량컵 안의 핀으로 달걀 윗부분에 작은 구멍을 뚫고 조리합니다.</li><li style="font-size:15px;color:#222222;line-height:1.75;margin:0 0 4px;">물 양 테스트: 냉장고에서 바로 꺼낸 달걀은 물 양을 조절해 봤다는 후기도 있으니 처음에는 눈금대로 몇 번 테스트해 보세요.</li><li style="font-size:15px;color:#222222;line-height:1.75;margin:0 0 4px;">용량: 일반 달걀 6개, 수란 3개까지 가능합니다.</li><li style="font-size:15px;color:#222222;line-height:1.75;margin:0 0 4px;">보증: 구입일로부터 2년 무상(소모품·사용자 과실 제외).</li></ol>
-<h2 style="font-size:19px;font-weight:700;color:#111111;margin-top:24px;margin-bottom:8px;line-height:1.45;">5. 자주 묻는 질문</h2>
-<p style="font-size:15px;font-weight:700;color:#111111;line-height:1.7;margin:14px 0 2px;">Q. 반숙·완숙은 어떻게 조절하나요?</p>
-<p style="font-size:15px;color:#222222;line-height:1.75;margin:0 0 10px;">A. 반숙·완숙 물눈금이 있는 계량컵에 물을 맞춰 붓고 다이얼로 전원을 켜는 방식입니다. 달걀 상태·개수에 따라 달라질 수 있어 첫 사용은 눈금대로 해 보세요.</p>
-<p style="font-size:15px;font-weight:700;color:#111111;line-height:1.7;margin:14px 0 2px;">Q. 달걀이 터질 수도 있나요?</p>
-<p style="font-size:15px;color:#222222;line-height:1.75;margin:0 0 10px;">A. 공식 구성에 계란 구멍 뚫는 핀이 있고, 구멍을 뚫은 뒤 조리하도록 안내합니다. 물을 표시보다 많이 부으면 넘칠 수 있다는 후기도 있으니 눈금을 지켜 주세요.</p>
-<p style="font-size:15px;font-weight:700;color:#111111;line-height:1.7;margin:14px 0 2px;">Q. 트레이 세척은 어떻게 하나요?</p>
-<p style="font-size:15px;color:#222222;line-height:1.75;margin:0 0 10px;">A. 달걀·수란 트레이는 분리되며 식기세척기 세척이 가능하다고 공식 스펙에 표기돼 있습니다.</p>
+<ul style="margin:6px 0 14px;padding-left:20px;"><li style="font-size:15px;color:#222222;line-height:1.78;margin:0 0 5px;">달걀을 거의 먹지 않는 분</li><li style="font-size:15px;color:#222222;line-height:1.78;margin:0 0 5px;">이미 쓰는 냄비로 충분한 분</li><li style="font-size:15px;color:#222222;line-height:1.78;margin:0 0 5px;">자동으로 꺼지는 제품을 찾는 분 (자동 전원 차단 표기 없음)</li></ul>
+<h2 style="font-size:19px;font-weight:700;color:#111111;margin-top:28px;margin-bottom:10px;line-height:1.45;">4. 구매 전 체크 포인트</h2>
+<ol style="margin:6px 0 14px;padding-left:22px;"><li style="font-size:15px;color:#222222;line-height:1.78;margin:0 0 5px;">자동 전원 차단: 공식 스펙에는 완료 알림음만 있고 자동 전원 차단 표기는 없습니다. 알림음이 울리면 직접 다이얼을 돌려 꺼 주세요.</li><li style="font-size:15px;color:#222222;line-height:1.78;margin:0 0 5px;">달걀 구멍 뚫기: 터짐 방지를 위해 계량컵 안의 핀으로 달걀 윗부분에 작은 구멍을 뚫고 조리합니다.</li><li style="font-size:15px;color:#222222;line-height:1.78;margin:0 0 5px;">물 양 테스트: 냉장고에서 바로 꺼낸 달걀은 물 양을 조절해 봤다는 후기도 있으니 처음에는 눈금대로 몇 번 테스트해 보세요.</li><li style="font-size:15px;color:#222222;line-height:1.78;margin:0 0 5px;">용량: 일반 달걀 6개, 수란 3개까지 가능합니다.</li><li style="font-size:15px;color:#222222;line-height:1.78;margin:0 0 5px;">보증: 구입일로부터 2년 무상(소모품·사용자 과실 제외).</li></ol>
+<h2 style="font-size:19px;font-weight:700;color:#111111;margin-top:28px;margin-bottom:10px;line-height:1.45;">5. 자주 묻는 질문</h2>
+<p style="font-size:15px;font-weight:700;color:#111111;line-height:1.7;margin:16px 0 2px;">Q. 반숙·완숙은 어떻게 조절하나요?</p>
+<p style="font-size:15px;color:#222222;line-height:1.78;margin:0 0 10px;">A. 반숙·완숙 물눈금이 있는 계량컵에 물을 맞춰 붓고 다이얼로 전원을 켜는 방식입니다. 달걀 상태·개수에 따라 달라질 수 있어 첫 사용은 눈금대로 해 보세요.</p>
+<p style="font-size:15px;font-weight:700;color:#111111;line-height:1.7;margin:16px 0 2px;">Q. 달걀이 터질 수도 있나요?</p>
+<p style="font-size:15px;color:#222222;line-height:1.78;margin:0 0 10px;">A. 공식 구성에 계란 구멍 뚫는 핀이 있고, 구멍을 뚫은 뒤 조리하도록 안내합니다. 물을 표시보다 많이 부으면 넘칠 수 있다는 후기도 있으니 눈금을 지켜 주세요.</p>
+<p style="font-size:15px;font-weight:700;color:#111111;line-height:1.7;margin:16px 0 2px;">Q. 트레이 세척은 어떻게 하나요?</p>
+<p style="font-size:15px;color:#222222;line-height:1.78;margin:0 0 10px;">A. 달걀·수란 트레이는 분리되며 식기세척기 세척이 가능하다고 공식 스펙에 표기돼 있습니다.</p>
 <p style="margin:22px 0 4px;font-size:15px;line-height:1.6;font-weight:700;color:#111111;"><a href="https://link.coupang.com/a/jDf8vxANCC" style="color:#1a73e8;font-weight:700;text-decoration:underline;">👉 필립스 에그 쿠커 HD9137/90 확인하기</a></p>
 <p style="margin:0 0 8px;font-size:15px;line-height:1.6;word-break:break-all;"><a href="https://link.coupang.com/a/jDf8vxANCC" style="color:#1a73e8;text-decoration:underline;">https://link.coupang.com/a/jDf8vxANCC</a></p>
 <p style="margin:22px 0 4px;font-size:15px;line-height:1.6;font-weight:700;color:#111111;"><a href="https://naver.me/F3E4nXhe" style="color:#1a73e8;font-weight:700;text-decoration:underline;">👉 네이버에서 가격·혜택 확인하기 (쇼핑 커넥트)</a></p>
 <p style="margin:0 0 8px;font-size:15px;line-height:1.6;word-break:break-all;"><a href="https://naver.me/F3E4nXhe" style="color:#1a73e8;text-decoration:underline;">https://naver.me/F3E4nXhe</a></p>
 <p style="font-size:13px;color:#666666;line-height:1.65;margin:0 0 16px;">※ 위 가격은 2026년 12월 20일 판매 페이지 기준이며, 쿠폰과 옵션, 재고에 따라 달라질 수 있습니다.</p>
-<p style="font-size:14px;color:#1a73e8;font-weight:600;line-height:1.9;margin:20px 0 0;">#필립스에그쿠커 #에그쿠커 #계란찜기 #필립스 #HD9137 #반숙계란 #수란 #주방가전 #아침준비 #주방살림</p>
+<p style="font-size:14px;color:#1a73e8;font-weight:600;line-height:1.9;margin:22px 0 0;">#필립스에그쿠커 #에그쿠커 #계란찜기 #필립스 #HD9137 #반숙계란 #수란 #주방가전 #아침준비 #주방살림</p>
     </div>
   </section>
   <section class="post" id="p03">
@@ -309,12 +1102,12 @@
     </div>
 
     <div class="note">
-      <h3>📷 사진 자리 (로컬 파일 — 사진은 붙여넣기로 안 들어가요)</h3>
+      <h3>📷 사진 자리 (미리보기에서 길게 눌러 저장 → 그 자리에 올리기)</h3>
       <ul>
       <li><b>[사진 1 넣기]</b> ← <code>downloads/kitchenart_pan.jpg</code></li>
       <li><b>[사진 2 넣기]</b> ← <code>downloads/kitchenart_pan_lifestyle.jpg</code> <i>(연출 이미지 — 캡션에 꼭 적기)</i></li>
       </ul>
-      <p style="margin:4px 0 0;">본문의 <b>[사진 N 넣기]</b> 자리를 지우고, 그 자리에 사진을 올려 주세요. 자막 버전(<code>*_feed.jpg</code>)은 쓰지 않아요.</p>
+      <p style="margin:4px 0 0;">본문의 <b>[사진 N 넣기]</b> 자리를 지우고, 그 자리에 사진을 올려 주세요. 사진 미리보기와 저장 버튼은 <b>복사할 때 자동으로 빠져요</b>.</p>
       <h3>🧾 대가성 문구 현황</h3>
       <p style="margin:0;">본문 맨 첫 줄에 <b>쿠팡 파트너스 1줄</b>, 바로 다음 줄에 <b>네이버 쇼핑 커넥트 1줄</b>이 모두 <b>주황색·굵게·15px</b>로 들어 있어요. 본문 끝에는 <b>쿠팡 링크</b>와 <b>네이버 쇼핑 커넥트 링크</b>가 둘 다 들어 있어요. ✅</p><p style="margin:6px 0 0;">네이버 링크: <code>https://naver.me/5XcgWt3R</code> 휴대폰에서 네이버 블로그에 붙여넣은 뒤 상품 카드 제목이 키친아트 28cm 모델 중 어느 것인지 한 번 더 확인해 주세요(정확히 '뉴 티타늄'인지는 자동 확인으로 잡히지 않았어요).</p>
       <h3>🏷 카테고리 · 제목</h3>
@@ -334,17 +1127,31 @@
 
     <p class="article-label">↓ 복사될 본문 (자동이 안 되면 여기를 길게 눌러 전체 선택 → 복사)</p>
     <div class="article" id="article-p03" data-title1="키친아트 뉴 티타늄 코팅 프라이팬 28cm — 가스레인지용 1만 원대 팬, 스펙과 아쉬운 점" data-title2="프라이팬 살 때 인덕션부터 확인: 키친아트 뉴 티타늄 28cm vs IH 겸용 팬 비교">
-<p style="color:#e67e00;font-weight:700;font-size:15px;line-height:1.7;margin:0 0 16px;">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받고 있습니다.</p>
-<p style="color:#e67e00;font-weight:700;font-size:15px;line-height:1.7;margin:0 0 16px;">이 포스팅은 네이버 쇼핑 커넥트 활동의 일환으로, 판매 발생 시 수수료를 제공받습니다.</p>
-<p style="font-size:15px;color:#222222;line-height:1.75;margin:0 0 14px;">프라이팬 코팅이 벗겨지기 시작하면 바꿀 때라는 신호죠. 판매 페이지 정보와 후기 분석을 정리한 구매 가이드입니다.</p>
-<p style="margin:18px 0;padding:10px 12px;border:1px dashed #e67e00;background:#fff7ea;color:#b35c00;font-weight:700;font-size:15px;line-height:1.6;text-align:center;">[사진 1 넣기] 키친아트 뉴 티타늄 코팅 프라이팬 28cm</p>
-<h2 style="font-size:19px;font-weight:700;color:#111111;margin-top:24px;margin-bottom:8px;line-height:1.45;">1. 키친아트 뉴 티타늄 프라이팬 28cm, 스펙은?</h2>
-<ul style="margin:6px 0 14px;padding-left:20px;"><li style="font-size:15px;color:#222222;line-height:1.75;margin:0 0 4px;">크기 28cm(상단 내경) / 구성 프라이팬 1개(뚜껑 없음)</li><li style="font-size:15px;color:#222222;line-height:1.75;margin:0 0 4px;">몸체 알루미늄 / 손잡이 베이클라이트</li><li style="font-size:15px;color:#222222;line-height:1.75;margin:0 0 4px;">코팅: 판매 표기 '내장 티타늄 코팅', 외부 내열도료</li><li style="font-size:15px;color:#222222;line-height:1.75;margin:0 0 4px;">열원: 가스레인지 가능, 하이라이트·전기레인지 250℃ 이하, 인덕션 불가</li><li style="font-size:15px;color:#222222;line-height:1.75;margin:0 0 4px;">제조: (주)성우금속, 대한민국, 2025년 11월 출시</li><li style="font-size:15px;color:#222222;line-height:1.75;margin:0 0 4px;">가격: 28cm 12,800원, 26cm 11,900원, 20cm 9,900원 (2026.12.21 확인, 변동 가능)</li></ul>
-<p style="font-size:15px;color:#222222;line-height:1.75;margin:0 0 14px;">'티타늄'은 제품명·코팅 표기이고 몸체는 알루미늄입니다. 판매 정보표에 내부 코팅이 '불소수지 코팅'으로 적힌 곳도 있으니 코팅 층수·함량은 상세페이지에서 확인하세요.</p>
-<p style="margin:18px 0;padding:10px 12px;border:1px dashed #e67e00;background:#fff7ea;color:#b35c00;font-weight:700;font-size:15px;line-height:1.6;text-align:center;">[사진 2 넣기] 가스레인지 위에서 사용하는 모습(연출 이미지)</p>
-<h2 style="font-size:19px;font-weight:700;color:#111111;margin-top:24px;margin-bottom:8px;line-height:1.45;">2. 어떤 팬과 비교할까요?</h2>
-<p style="font-size:15px;color:#222222;line-height:1.75;margin:0 0 14px;">가격대는 시중 제품 기준 예시이며, 실제 가격은 브랜드·시점에 따라 다릅니다.</p>
-<table style="border-collapse:collapse;width:100%;border:1px solid #dddddd;margin:12px 0 18px;font-size:14px;color:#222222;">
+<p style="color:#ea580c;font-weight:700;font-size:15px;line-height:1.7;margin:0 0 6px;">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받고 있습니다.</p>
+<p style="color:#ea580c;font-weight:700;font-size:15px;line-height:1.7;margin:0 0 6px;">이 포스팅은 네이버 쇼핑 커넥트 활동의 일환으로, 판매 발생 시 수수료를 제공받습니다.</p>
+<p style="font-size:15px;color:#222222;line-height:1.8;margin:0 0 14px;">프라이팬 코팅이 벗겨지기 시작하면 바꿀 때라는 신호죠. 판매 페이지 정보와 후기 분석을 정리한 구매 가이드입니다.</p>
+<div class="photo-slot">
+<p style="margin:0 0 8px;padding:10px 12px;border:1px dashed #e67e00;background:#fff7ea;color:#b35c00;font-weight:700;font-size:15px;line-height:1.6;text-align:center;border-radius:8px;">[사진 1 넣기] 키친아트 뉴 티타늄 코팅 프라이팬 28cm</p>
+<div class="photo-preview no-copy">
+<img class="photo-img" src="img/kitchenart_pan.jpg" alt="키친아트 뉴 티타늄 코팅 프라이팬 28cm" loading="lazy">
+<div class="photo-btns"><a class="pbtn" href="img/kitchenart_pan.jpg" target="_blank" rel="noopener">🔍 크게 보기</a><a class="pbtn" href="img/kitchenart_pan.jpg" download="kitchenart_pan.jpg">⬇ 사진 저장</a></div>
+<p class="photo-cap">사진을 길게 눌러 저장하거나 버튼으로 저장한 뒤, 블로그의 [사진 1 넣기] 자리에 올려 주세요. (복사할 때 이 미리보기는 빠져요)</p>
+</div>
+</div>
+<h2 style="font-size:19px;font-weight:700;color:#111111;margin-top:28px;margin-bottom:10px;line-height:1.45;">1. 키친아트 뉴 티타늄 프라이팬 28cm, 스펙은?</h2>
+<ul style="margin:6px 0 14px;padding-left:20px;"><li style="font-size:15px;color:#222222;line-height:1.78;margin:0 0 5px;">크기 28cm(상단 내경) / 구성 프라이팬 1개(뚜껑 없음)</li><li style="font-size:15px;color:#222222;line-height:1.78;margin:0 0 5px;">몸체 알루미늄 / 손잡이 베이클라이트</li><li style="font-size:15px;color:#222222;line-height:1.78;margin:0 0 5px;">코팅: 판매 표기 '내장 티타늄 코팅', 외부 내열도료</li><li style="font-size:15px;color:#222222;line-height:1.78;margin:0 0 5px;">열원: 가스레인지 가능, 하이라이트·전기레인지 250℃ 이하, 인덕션 불가</li><li style="font-size:15px;color:#222222;line-height:1.78;margin:0 0 5px;">제조: (주)성우금속, 대한민국, 2025년 11월 출시</li><li style="font-size:15px;color:#222222;line-height:1.78;margin:0 0 5px;">가격: 28cm 12,800원, 26cm 11,900원, 20cm 9,900원 (2026.12.21 확인, 변동 가능)</li></ul>
+<p style="font-size:15px;color:#222222;line-height:1.8;margin:0 0 14px;">'티타늄'은 제품명·코팅 표기이고 몸체는 알루미늄입니다. 판매 정보표에 내부 코팅이 '불소수지 코팅'으로 적힌 곳도 있으니 코팅 층수·함량은 상세페이지에서 확인하세요.</p>
+<div class="photo-slot">
+<p style="margin:0 0 8px;padding:10px 12px;border:1px dashed #e67e00;background:#fff7ea;color:#b35c00;font-weight:700;font-size:15px;line-height:1.6;text-align:center;border-radius:8px;">[사진 2 넣기] 가스레인지 위에서 사용하는 모습(연출 이미지)</p>
+<div class="photo-preview no-copy">
+<img class="photo-img" src="img/kitchenart_pan_lifestyle.jpg" alt="가스레인지 위에서 사용하는 모습(연출 이미지)" loading="lazy">
+<div class="photo-btns"><a class="pbtn" href="img/kitchenart_pan_lifestyle.jpg" target="_blank" rel="noopener">🔍 크게 보기</a><a class="pbtn" href="img/kitchenart_pan_lifestyle.jpg" download="kitchenart_pan_lifestyle.jpg">⬇ 사진 저장</a></div>
+<p class="photo-cap">사진을 길게 눌러 저장하거나 버튼으로 저장한 뒤, 블로그의 [사진 2 넣기] 자리에 올려 주세요. (복사할 때 이 미리보기는 빠져요)</p>
+</div>
+</div>
+<h2 style="font-size:19px;font-weight:700;color:#111111;margin-top:28px;margin-bottom:10px;line-height:1.45;">2. 어떤 팬과 비교할까요?</h2>
+<p style="font-size:15px;color:#222222;line-height:1.8;margin:0 0 14px;">가격대는 시중 제품 기준 예시이며, 실제 가격은 브랜드·시점에 따라 다릅니다.</p>
+<table style="border-collapse:collapse;width:100%;border:1px solid #dddddd;margin:14px 0 20px;font-size:14px;color:#222222;">
 <thead>
 <tr>
 <th style="border:1px solid #dddddd;background:#f5f5f5;padding:8px 6px;font-size:14px;font-weight:700;color:#111111;line-height:1.5;text-align:left;vertical-align:top;">항목</th>
@@ -386,31 +1193,31 @@
 </tr>
 </tbody>
 </table>
-<h2 style="font-size:19px;font-weight:700;color:#111111;margin-top:24px;margin-bottom:8px;line-height:1.45;">3. 추천 대상 / 비추천 대상</h2>
+<h2 style="font-size:19px;font-weight:700;color:#111111;margin-top:28px;margin-bottom:10px;line-height:1.45;">3. 추천 대상 / 비추천 대상</h2>
 <p style="font-size:16px;font-weight:700;color:#0e7a3d;line-height:1.6;margin:18px 0 4px;">✔ 추천</p>
-<ul style="margin:6px 0 14px;padding-left:20px;"><li style="font-size:15px;color:#222222;line-height:1.75;margin:0 0 4px;">가스레인지를 쓰는 집</li><li style="font-size:15px;color:#222222;line-height:1.75;margin:0 0 4px;">부담 없이 쓰고 몇 해마다 바꾸는 편인 분</li><li style="font-size:15px;color:#222222;line-height:1.75;margin:0 0 4px;">가벼운 28cm 평팬이 필요한 분</li></ul>
+<ul style="margin:6px 0 14px;padding-left:20px;"><li style="font-size:15px;color:#222222;line-height:1.78;margin:0 0 5px;">가스레인지를 쓰는 집</li><li style="font-size:15px;color:#222222;line-height:1.78;margin:0 0 5px;">부담 없이 쓰고 몇 해마다 바꾸는 편인 분</li><li style="font-size:15px;color:#222222;line-height:1.78;margin:0 0 5px;">가벼운 28cm 평팬이 필요한 분</li></ul>
 <p style="font-size:16px;font-weight:700;color:#c0392b;line-height:1.6;margin:18px 0 4px;">✖ 비추천</p>
-<ul style="margin:6px 0 14px;padding-left:20px;"><li style="font-size:15px;color:#222222;line-height:1.75;margin:0 0 4px;">인덕션을 쓰는 집 (인덕션 사용 불가)</li><li style="font-size:15px;color:#222222;line-height:1.75;margin:0 0 4px;">두꺼운 통5중 팬을 오래 쓰고 싶은 분</li><li style="font-size:15px;color:#222222;line-height:1.75;margin:0 0 4px;">식기세척기에 넣고 쓰고 싶은 분</li><li style="font-size:15px;color:#222222;line-height:1.75;margin:0 0 4px;">코팅이 오래 가는 프리미엄 팬을 찾는 분</li></ul>
-<h2 style="font-size:19px;font-weight:700;color:#111111;margin-top:24px;margin-bottom:8px;line-height:1.45;">4. 구매 전 체크 포인트</h2>
-<ol style="margin:6px 0 14px;padding-left:22px;"><li style="font-size:15px;color:#222222;line-height:1.75;margin:0 0 4px;">열원 확인: 인덕션 불가, 가스레인지용입니다. 전기레인지·하이라이트는 250℃ 이하만.</li><li style="font-size:15px;color:#222222;line-height:1.75;margin:0 0 4px;">불 조절: 불꽃이 팬 밖으로 나오지 않게 중약불로 쓰고, 빈 팬을 오래 가열하지 마세요.</li><li style="font-size:15px;color:#222222;line-height:1.75;margin:0 0 4px;">코팅 관리: 금속 뒤집개·철수세미 대신 실리콘·나무 도구와 부드러운 수세미를 쓰세요.</li><li style="font-size:15px;color:#222222;line-height:1.75;margin:0 0 4px;">식기세척기: 쿠팡 상품 문의 답변 기준 사용을 권장하지 않습니다.</li><li style="font-size:15px;color:#222222;line-height:1.75;margin:0 0 4px;">후기 단점: 가볍다는 평가가 많지만 얇아서 가장자리가 잘 탄다는 의견, 첫 사용부터 눌어붙는 개체 차이 이야기도 있습니다. 첫 사용에서 이상하면 교환·반품을 고려하세요.</li><li style="font-size:15px;color:#222222;line-height:1.75;margin:0 0 4px;">크기·옵션: 28cm는 상단 내경 기준이고 26cm·20cm 옵션도 있습니다. 뚜껑은 없습니다.</li></ol>
-<h2 style="font-size:19px;font-weight:700;color:#111111;margin-top:24px;margin-bottom:8px;line-height:1.45;">5. 자주 묻는 질문</h2>
-<p style="font-size:15px;font-weight:700;color:#111111;line-height:1.7;margin:14px 0 2px;">Q. 인덕션에서 사용할 수 있나요?</p>
-<p style="font-size:15px;color:#222222;line-height:1.75;margin:0 0 10px;">A. 판매 페이지에 '인덕션 사용 불가능'으로 표기돼 있습니다. 가스레인지용으로 보고 고르시면 됩니다.</p>
-<p style="font-size:15px;font-weight:700;color:#111111;line-height:1.7;margin:14px 0 2px;">Q. 이름에 티타늄이 있는데 티타늄 팬인가요?</p>
-<p style="font-size:15px;color:#222222;line-height:1.75;margin:0 0 10px;">A. 몸체는 알루미늄이고 판매 표기는 '뉴 티타늄 코팅'입니다. 내부 코팅이 불소수지로 적힌 정보표도 있으니 코팅 층수와 재질은 상세페이지에서 확인하세요.</p>
-<p style="font-size:15px;font-weight:700;color:#111111;line-height:1.7;margin:14px 0 2px;">Q. 식기세척기에 넣어도 되나요?</p>
-<p style="font-size:15px;color:#222222;line-height:1.75;margin:0 0 10px;">A. 쿠팡 상품 문의 답변 기준 식기세척기 사용은 권장하지 않아 손세척을 권합니다.</p>
+<ul style="margin:6px 0 14px;padding-left:20px;"><li style="font-size:15px;color:#222222;line-height:1.78;margin:0 0 5px;">인덕션을 쓰는 집 (인덕션 사용 불가)</li><li style="font-size:15px;color:#222222;line-height:1.78;margin:0 0 5px;">두꺼운 통5중 팬을 오래 쓰고 싶은 분</li><li style="font-size:15px;color:#222222;line-height:1.78;margin:0 0 5px;">식기세척기에 넣고 쓰고 싶은 분</li><li style="font-size:15px;color:#222222;line-height:1.78;margin:0 0 5px;">코팅이 오래 가는 프리미엄 팬을 찾는 분</li></ul>
+<h2 style="font-size:19px;font-weight:700;color:#111111;margin-top:28px;margin-bottom:10px;line-height:1.45;">4. 구매 전 체크 포인트</h2>
+<ol style="margin:6px 0 14px;padding-left:22px;"><li style="font-size:15px;color:#222222;line-height:1.78;margin:0 0 5px;">열원 확인: 인덕션 불가, 가스레인지용입니다. 전기레인지·하이라이트는 250℃ 이하만.</li><li style="font-size:15px;color:#222222;line-height:1.78;margin:0 0 5px;">불 조절: 불꽃이 팬 밖으로 나오지 않게 중약불로 쓰고, 빈 팬을 오래 가열하지 마세요.</li><li style="font-size:15px;color:#222222;line-height:1.78;margin:0 0 5px;">코팅 관리: 금속 뒤집개·철수세미 대신 실리콘·나무 도구와 부드러운 수세미를 쓰세요.</li><li style="font-size:15px;color:#222222;line-height:1.78;margin:0 0 5px;">식기세척기: 쿠팡 상품 문의 답변 기준 사용을 권장하지 않습니다.</li><li style="font-size:15px;color:#222222;line-height:1.78;margin:0 0 5px;">후기 단점: 가볍다는 평가가 많지만 얇아서 가장자리가 잘 탄다는 의견, 첫 사용부터 눌어붙는 개체 차이 이야기도 있습니다. 첫 사용에서 이상하면 교환·반품을 고려하세요.</li><li style="font-size:15px;color:#222222;line-height:1.78;margin:0 0 5px;">크기·옵션: 28cm는 상단 내경 기준이고 26cm·20cm 옵션도 있습니다. 뚜껑은 없습니다.</li></ol>
+<h2 style="font-size:19px;font-weight:700;color:#111111;margin-top:28px;margin-bottom:10px;line-height:1.45;">5. 자주 묻는 질문</h2>
+<p style="font-size:15px;font-weight:700;color:#111111;line-height:1.7;margin:16px 0 2px;">Q. 인덕션에서 사용할 수 있나요?</p>
+<p style="font-size:15px;color:#222222;line-height:1.78;margin:0 0 10px;">A. 판매 페이지에 '인덕션 사용 불가능'으로 표기돼 있습니다. 가스레인지용으로 보고 고르시면 됩니다.</p>
+<p style="font-size:15px;font-weight:700;color:#111111;line-height:1.7;margin:16px 0 2px;">Q. 이름에 티타늄이 있는데 티타늄 팬인가요?</p>
+<p style="font-size:15px;color:#222222;line-height:1.78;margin:0 0 10px;">A. 몸체는 알루미늄이고 판매 표기는 '뉴 티타늄 코팅'입니다. 내부 코팅이 불소수지로 적힌 정보표도 있으니 코팅 층수와 재질은 상세페이지에서 확인하세요.</p>
+<p style="font-size:15px;font-weight:700;color:#111111;line-height:1.7;margin:16px 0 2px;">Q. 식기세척기에 넣어도 되나요?</p>
+<p style="font-size:15px;color:#222222;line-height:1.78;margin:0 0 10px;">A. 쿠팡 상품 문의 답변 기준 식기세척기 사용은 권장하지 않아 손세척을 권합니다.</p>
 <p style="margin:22px 0 4px;font-size:15px;line-height:1.6;font-weight:700;color:#111111;"><a href="https://link.coupang.com/a/jFf0NrqtVI" style="color:#1a73e8;font-weight:700;text-decoration:underline;">👉 키친아트 뉴 티타늄 프라이팬 28cm 확인하기</a></p>
 <p style="margin:0 0 8px;font-size:15px;line-height:1.6;word-break:break-all;"><a href="https://link.coupang.com/a/jFf0NrqtVI" style="color:#1a73e8;text-decoration:underline;">https://link.coupang.com/a/jFf0NrqtVI</a></p>
 <p style="margin:22px 0 4px;font-size:15px;line-height:1.6;font-weight:700;color:#111111;"><a href="https://naver.me/5XcgWt3R" style="color:#1a73e8;font-weight:700;text-decoration:underline;">👉 네이버에서 유사 모델(키친아트 28cm) 가격·혜택 확인하기 (쇼핑 커넥트)</a></p>
 <p style="margin:0 0 8px;font-size:15px;line-height:1.6;word-break:break-all;"><a href="https://naver.me/5XcgWt3R" style="color:#1a73e8;text-decoration:underline;">https://naver.me/5XcgWt3R</a></p>
 <p style="font-size:13px;color:#666666;line-height:1.65;margin:0 0 16px;">※ 위 가격은 2026년 12월 21일 판매 페이지 기준이며, 쿠폰과 옵션, 재고에 따라 달라질 수 있습니다.</p>
-<p style="font-size:14px;color:#1a73e8;font-weight:600;line-height:1.9;margin:20px 0 0;">#키친아트프라이팬 #뉴티타늄 #프라이팬추천 #가스레인지프라이팬 #28cm프라이팬 #주방살림 #조리도구 #키친아트 #자취살림 #프라이팬</p>
+<p style="font-size:14px;color:#1a73e8;font-weight:600;line-height:1.9;margin:22px 0 0;">#키친아트프라이팬 #뉴티타늄 #프라이팬추천 #가스레인지프라이팬 #28cm프라이팬 #주방살림 #조리도구 #키친아트 #자취살림 #프라이팬</p>
     </div>
   </section>
   <footer>
     이 페이지는 검색 엔진에 노출되지 않도록 설정(noindex,nofollow)된 임시 복사 도우미예요.<br>
-    링크는 쿠팡 파트너스·네이버 쇼핑 커넥트 검증된 링크 그대로 들어 있어요. 가격·재고는 달라질 수 있어요.
+    06편 링크는 기존 검증된 쿠팡 파트너스·네이버 쇼핑 커넥트 링크 그대로, 07·08편은 링크 자리만 표시해 두었어요. 가격·재고는 달라질 수 있어요.
   </footer>
 </div>
 <script>
@@ -438,6 +1245,26 @@
     document.body.removeChild(ta);
     return ok;
   }
+  function copyClone(id){
+    var art = document.getElementById('article-' + id);
+    if(!art) return null;
+    var clone = art.cloneNode(true);
+    var drop = clone.querySelectorAll('.no-copy');
+    for (var i = 0; i < drop.length; i++) { drop[i].parentNode.removeChild(drop[i]); }
+    return clone;
+  }
+  function plainFromNode(node){
+    var tmp = document.createElement('div');
+    tmp.style.position = 'fixed';
+    tmp.style.left = '-9999px';
+    tmp.style.top = '0';
+    tmp.style.width = '720px';
+    tmp.appendChild(node);
+    document.body.appendChild(tmp);
+    var t = tmp.innerText || tmp.textContent || '';
+    document.body.removeChild(tmp);
+    return t.replace(/\n{3,}/g, '\n\n').trim();
+  }
   window.copyPlain = function(text, okMsg, failMsg){
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(text).then(function(){
@@ -450,8 +1277,9 @@
   window.copyRich = async function(id){
     var art = document.getElementById('article-' + id);
     if(!art) return;
-    var htmlStr = '<meta charset="utf-8">' + art.innerHTML.trim();
-    var plain = (art.innerText || '').replace(/\n{3,}/g, '\n\n').trim();
+    var clone = copyClone(id);
+    var htmlStr = '<meta charset="utf-8">' + clone.innerHTML.trim();
+    var plain = plainFromNode(clone.cloneNode(true));
     // 1) async Clipboard API with both text/html and text/plain
     if (navigator.clipboard && window.ClipboardItem && window.isSecureContext) {
       try {
@@ -460,7 +1288,7 @@
           'text/plain': new Blob([plain], {type: 'text/plain'})
         });
         await navigator.clipboard.write([item]);
-        setStatus(id, '✅ 복사됐어요! 네이버 블로그 앱 본문을 길게 눌러 "붙여넣기" 하세요. 사진 자리만 채우면 끝!', false);
+        setStatus(id, '✅ 복사됐어요! (사진 미리보기는 빠지고 표·서식만 복사됨) 네이버 블로그 앱 본문을 길게 눌러 "붙여넣기" 하세요. 사진 자리만 채우면 끝!', false);
         return;
       } catch (e) {
         // fall through to selection + execCommand
